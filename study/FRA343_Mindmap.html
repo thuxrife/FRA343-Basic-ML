@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FRA343 Basic ML — Exact Exam Pipe &amp; Interactive Concept Map (P1–P113)</title>
+
+  <!-- KaTeX for crisp LaTeX Math Rendering (FRA371 standard) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-alt: #f8fafc;
+      --card-bg: #ffffff;
+      --card-border: #e2e8f0;
+      --text: #1e293b;            /* Dark slate */
+      --text-muted: #64748b;
+      --primary: #dc2626;         /* FRA371 vibrant red accent */
+      --primary-dark: #b91c1c;
+      --primary-subtle: #fef2f2;
+      --primary-border: #fecaca;
+      --dark-accent: #0f172a;     /* Deep charcoal */
+      --blue: #2563eb;
+      --blue-subtle: #eff6ff;
+      --violet: #7c3aed;
+      --violet-subtle: #f5f3ff;
+      --success: #16a34a;
+      --success-subtle: #f0fdf4;
+      --amber: #ea580c;
+      --amber-subtle: #fffbeb;
+      --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+    }
+
+    /* FRA371 KaTeX bug prevention */
+    .katex-mathml { display: none !important; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans Thai', Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 1.75rem;
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 1.35rem;
+    }
+
+    .badge-bar {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.22rem 0.62rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .badge-primary { background: var(--primary-subtle); color: var(--primary); border: 1px solid var(--primary-border); }
+    .badge-neutral { background: var(--bg-alt); color: var(--text-muted); border: 1px solid var(--card-border); }
+    .badge-blue    { background: var(--blue-subtle); color: var(--blue); border: 1px solid #bfdbfe; }
+    .badge-violet  { background: var(--violet-subtle); color: var(--violet); border: 1px solid #ddd6fe; }
+    .badge-success { background: var(--success-subtle); color: var(--success); border: 1px solid #bbf7d0; }
+    .badge-amber   { background: var(--amber-subtle); color: var(--amber); border: 1px solid #fed7aa; }
+
+    h1 {
+      font-size: 2.05rem;
+      font-weight: 800;
+      color: var(--dark-accent);
+      letter-spacing: -0.025em;
+      margin-bottom: 0.45rem;
+    }
+
+    p.lead {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      line-height: 1.6;
+    }
+
+    h2 {
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: var(--dark-accent);
+      margin: 2.2rem 0 0.9rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--card-border);
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--dark-accent);
+      margin: 1.2rem 0 0.5rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 1.2rem 1.35rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+    .card.methodology { border-left: 4px solid var(--primary); background: #fafaf9; }
+    .card.physics-box { border-left: 4px solid var(--blue); background: var(--bg-alt); }
+    .card.exam-trap   { border-left: 4px solid var(--amber); background: var(--amber-subtle); }
+    .card.success-box { border-left: 4px solid var(--success); background: var(--success-subtle); }
+
+    .pdf-ref {
+      font-size: 0.76rem;
+      font-family: var(--font-mono);
+      color: var(--primary);
+      background: var(--primary-subtle);
+      border: 1px solid var(--primary-border);
+      padding: 0.14rem 0.45rem;
+      border-radius: 3px;
+      font-weight: 600;
+      display: inline-block;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Interactive Pipe Studio */
+    .studio-shell {
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--bg);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      margin-bottom: 1.5rem;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      background: var(--bg-alt);
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .search {
+      background: var(--bg);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      width: 215px;
+      outline: none;
+    }
+    .search:focus { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-subtle); }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+    .chip {
+      border: 1px solid var(--card-border);
+      background: var(--bg);
+      color: var(--text-muted);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.15s;
+      user-select: none;
+    }
+    .chip:hover { color: var(--dark-accent); border-color: #94a3b8; }
+    .chip.active { background: var(--dark-accent); color: #ffffff; border-color: var(--dark-accent); font-weight: 600; }
+    .chip.trap.active { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+
+    .toolbar-actions { margin-left: auto; display: flex; gap: 5px; }
+    .btn {
+      background: var(--bg);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .btn:hover { border-color: var(--primary); color: var(--primary); }
+
+    .studio-body {
+      display: grid;
+      grid-template-columns: 1fr 390px;
+      height: 670px;
+    }
+    @media (max-width: 960px) {
+      .studio-body { grid-template-columns: 1fr; height: auto; }
+      #canvas-wrap { height: 500px; }
+      aside#drawer { border-left: none; border-top: 1px solid var(--card-border); max-height: none; }
+    }
+
+    #canvas-wrap {
+      position: relative;
+      overflow: hidden;
+      cursor: grab;
+      background-color: #f8fafc;
+      background-image:
+        linear-gradient(#e2e8f0 1px, transparent 1px),
+        linear-gradient(90deg, #e2e8f0 1px, transparent 1px);
+      background-size: 28px 28px;
+      background-position: -1px -1px;
+    }
+    #canvas-wrap:active { cursor: grabbing; }
+    svg#graph { width: 100%; height: 100%; display: block; }
+
+    .node-g { cursor: pointer; transition: opacity 0.2s; }
+    .node-g.dim { opacity: 0.18; }
+    .node-rect {
+      rx: 8; ry: 8;
+      fill: #ffffff;
+      stroke: #cbd5e1;
+      stroke-width: 1.5;
+      filter: drop-shadow(0 1px 2px rgba(15, 23, 42, 0.06));
+      transition: stroke-width 0.15s, filter 0.15s;
+    }
+    .node-g:hover .node-rect {
+      filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.12));
+    }
+    .node-g.selected .node-rect {
+      stroke: var(--primary) !important;
+      stroke-width: 2.8;
+      filter: drop-shadow(0 4px 12px rgba(220, 38, 38, 0.2));
+    }
+    .edge {
+      fill: none;
+      stroke: #94a3b8;
+      stroke-width: 1.8;
+      transition: stroke 0.2s, opacity 0.2s, stroke-width 0.2s;
+    }
+    .edge.dim { opacity: 0.12; }
+    .edge.hi-in  { stroke: var(--blue); stroke-width: 2.8; opacity: 1; }
+    .edge.hi-out { stroke: var(--primary); stroke-width: 2.8; opacity: 1; }
+
+    .pillar-box {
+      fill: rgba(255, 255, 255, 0.72);
+      stroke-dasharray: 6 4;
+      rx: 12; ry: 12;
+    }
+
+    .legend {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      pointer-events: none;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 4px; vertical-align: middle; }
+
+    /* Inspector Drawer */
+    aside#drawer {
+      background: var(--bg);
+      border-left: 1px solid var(--card-border);
+      padding: 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 5px; }
+    h3#d-title { font-size: 1.15rem; margin: 0; color: var(--dark-accent); }
+    .sec-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    .drawer-box {
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 0.87rem;
+      line-height: 1.55;
+      background: var(--bg-alt);
+    }
+    .drawer-box.blue-l   { border-left: 3.5px solid var(--blue); background: #f8fafc; }
+    .drawer-box.red-l    { border-left: 3.5px solid var(--primary); background: #fafaf9; }
+    .drawer-box.trap-l   { border-left: 3.5px solid var(--amber); background: var(--amber-subtle); border-color: #fed7aa; }
+    .drawer-box ul { padding-left: 16px; }
+    .drawer-box li { margin-bottom: 5px; }
+
+    .nav-pill {
+      font-size: 0.78rem;
+      padding: 4px 8px;
+      border-radius: 5px;
+      background: var(--bg-alt);
+      border: 1px solid var(--card-border);
+      color: var(--dark-accent);
+      cursor: pointer;
+      font-weight: 500;
+      transition: 0.15s;
+    }
+    .nav-pill:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-subtle); }
+    .nav-pill.in  { border-left: 3px solid var(--blue); }
+    .nav-pill.out { border-left: 3px solid var(--primary); }
+
+    /* Tables (FRA371 clean style) */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin: 0.75rem 0 1.4rem;
+      background: var(--bg);
+      border: 1px solid var(--card-border);
+    }
+    th, td {
+      border: 1px solid var(--card-border);
+      padding: 0.58rem 0.75rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--bg-alt);
+      color: var(--dark-accent);
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    tr:nth-child(even) td { background: #fcfdff; }
+
+    /* Collapsible Proofs / Drills (FRA371 standard) */
+    details {
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      background: var(--bg);
+      margin-bottom: 0.85rem;
+      overflow: hidden;
+    }
+    summary {
+      padding: 0.8rem 1.1rem;
+      font-weight: 700;
+      color: var(--dark-accent);
+      background: var(--bg-alt);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "▸ Reveal"; font-size: 0.78rem; color: var(--primary); font-weight: 600; }
+    details[open] summary::after { content: "▾ Hide"; }
+    details[open] summary { border-bottom: 1px solid var(--card-border); }
+    .details-body { padding: 1rem 1.25rem; font-size: 0.92rem; }
+    .details-body ol, .details-body ul { padding-left: 1.25rem; margin: 0.4rem 0; }
+    .details-body li { margin-bottom: 0.35rem; }
+
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--card-border);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="badge-bar">
+      <span class="badge badge-primary">FRA343 Basic ML</span>
+      <span class="badge badge-neutral">Exam Scope: PDF P1–P113</span>
+      <span class="badge badge-neutral">Lecture 1 + Lecture 2 Fused</span>
+      <span class="badge badge-amber">Ends at Deceptive Statistics</span>
+    </div>
+    <h1>FRA343 Basic Machine Learning — Exact Exam Pipe</h1>
+    <p class="lead">
+      End-to-end topic dependency flowchart fusing <strong>FRA343_BasicML -Student.pdf (Pages 1–113)</strong> with Asst. Prof. Paisit Khanarsa's verbal explanations, analogies, and exam warnings from both 2-hour lecture recordings.
+    </p>
+  </header>
+
+  <!-- Exam Logistics Summary -->
+  <div class="grid-3">
+    <div class="card methodology" style="margin-bottom:0;">
+      <div class="sec-label" style="color:var(--primary);">Exam Logistics (L2 02:09:25)</div>
+      <p style="font-size:0.9rem;">
+        <strong>2 hours</strong> · Group of <strong>3</strong> (exam pages can be unstapled &amp; split) · Scientific calculator OK (<strong>no phones</strong>) · <strong>1 A4 cheat sheet / person</strong> (3 per group).
+      </p>
+    </div>
+    <div class="card physics-box" style="margin-bottom:0;">
+      <div class="sec-label" style="color:var(--blue);">Part 1 — Lecture 1 (P003–P041)</div>
+      <p style="font-size:0.9rem;">
+        Define an <strong>RV</strong> from an Event (Domain, Range, function), build/transform a <strong>Distribution Table</strong>, compute $E[X], \mathrm{Var}(X), \mathrm{Cov}, \mathrm{Corr}$, and i.i.d. / SE / CLT concepts.
+      </p>
+    </div>
+    <div class="card exam-trap" style="margin-bottom:0;">
+      <div class="sec-label" style="color:var(--amber);">Part 2 — Lecture 2 (P042–P113)</div>
+      <p style="font-size:0.9rem;">
+        Given an <strong>unlabeled dataset</strong>: classify 4 Scales first $\to$ pick Encoding/Cleaning $\to$ valid Stats $\to$ <strong>Corr / ANOVA / Chi-Square</strong> + Plot $\to$ spot <strong>Deceptive Statistics</strong>.
+      </p>
+    </div>
+  </div>
+
+  <!-- Section 1: Interactive Course Pipe -->
+  <h2>1. Interactive Course Pipe — Where Every Topic Comes From</h2>
+  <p style="color:var(--text-muted);font-size:0.92rem;margin-bottom:0.85rem;">
+    Click any node to inspect its PDF skeleton, LaTeX formulas, professor's spoken insights, and exam traps. Blue arrows show <strong>prerequisites (comes from)</strong>; red arrows show <strong>downstream topics (feeds into)</strong>.
+  </p>
+
+  <div class="studio-shell">
+    <div class="toolbar">
+      <input id="search" class="search" type="text" placeholder="Search topic, formula, trap..." />
+      <div class="chips" id="filters">
+        <div class="chip active" data-f="all">All (20)</div>
+        <div class="chip" data-f="p1">P1: Probability</div>
+        <div class="chip" data-f="p2">P2: Data Prep</div>
+        <div class="chip" data-f="p3">P3: Stats &amp; Tests</div>
+        <div class="chip" data-f="p4">P4: Viz &amp; Deceptive</div>
+        <div class="chip trap" data-f="trap">Exam Traps</div>
+        <div class="chip" data-f="formula">Formulas</div>
+        <div class="chip" data-f="L1">Lecture 1</div>
+        <div class="chip" data-f="L2">Lecture 2</div>
+      </div>
+      <div class="toolbar-actions">
+        <button class="btn" id="btn-fit">Fit View</button>
+        <button class="btn" id="btn-zin">+</button>
+        <button class="btn" id="btn-zout">−</button>
+      </div>
+    </div>
+
+    <div class="studio-body">
+      <div id="canvas-wrap">
+        <svg id="graph">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" />
+            </marker>
+            <marker id="arr-in" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+            </marker>
+            <marker id="arr-out" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+            </marker>
+          </defs>
+          <g id="viewport"></g>
+        </svg>
+        <div class="legend">
+          <span><i class="dot" style="background:var(--blue)"></i>P1 Probability (L1)</span>
+          <span><i class="dot" style="background:var(--violet)"></i>P2 Data Prep (L2)</span>
+          <span><i class="dot" style="background:var(--success)"></i>P3 Stats &amp; Tests (L2)</span>
+          <span><i class="dot" style="background:var(--amber)"></i>P4 Viz &amp; Deceptive (L2)</span>
+          <span>Scroll = Zoom · Drag = Pan · Click = Inspect</span>
+        </div>
+      </div>
+
+      <aside id="drawer">
+        <div class="pill-row" id="d-badges"></div>
+        <h3 id="d-title">Select a node in the pipe</h3>
+        <div>
+          <div class="sec-label">PDF Skeleton &amp; Formulas</div>
+          <div class="drawer-box red-l" id="d-skeleton"></div>
+        </div>
+        <div>
+          <div class="sec-label">Professor's Video Insights (L1 / L2)</div>
+          <div class="drawer-box blue-l" id="d-video"></div>
+        </div>
+        <div id="d-trap-wrap">
+          <div class="sec-label" style="color:var(--amber);">Exam Trap / Professor Alert</div>
+          <div class="drawer-box trap-l" id="d-trap"></div>
+        </div>
+        <div>
+          <div class="sec-label">Comes From (Prerequisites)</div>
+          <div class="pill-row" id="d-in"></div>
+        </div>
+        <div>
+          <div class="sec-label">Feeds Into (Next in Pipe)</div>
+          <div class="pill-row" id="d-out"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Section 2: Exam Decision Router -->
+  <h2>2. Cognitive Exam Decision Router (Unlabeled Data $\to$ Exact Tool)</h2>
+
+  <h3>A. Single Column (Univariate) — Identify Scale First</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Measurement Scale</th>
+        <th>Order?</th>
+        <th>Valid Ops</th>
+        <th>Valid Central Tendency</th>
+        <th>ML Encoding / Scaling</th>
+        <th>Best Plot</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Nominal</strong> (Gender, Hair)</td>
+        <td>No</td>
+        <td>$=$ only</td>
+        <td>Count, <strong>Mode</strong></td>
+        <td><strong>One-Hot Encoding</strong> (equidistant unit vectors)</td>
+        <td>Bar Plot</td>
+      </tr>
+      <tr>
+        <td><strong>Ordinal</strong> (Cold/Warm/Hot)</td>
+        <td>Yes</td>
+        <td>$=, &lt;, &gt;$</td>
+        <td>Count, Mode, <strong>Median</strong></td>
+        <td><strong>Ordinal Encoding</strong> ($1 \dots k$)</td>
+        <td>Ordered Bar Plot</td>
+      </tr>
+      <tr>
+        <td><strong>Interval</strong> ($^\circ\text{C}, ^\circ\text{F}$)</td>
+        <td>Yes</td>
+        <td>$+, -$ (no true 0)</td>
+        <td>Mode, Median, <strong>Mean</strong>, SD</td>
+        <td>Min-Max $[0,1]$ or Z-Score</td>
+        <td>Histogram / Density / Boxplot</td>
+      </tr>
+      <tr>
+        <td><strong>Ratio</strong> (Age, Price, Kelvin)</td>
+        <td>Yes</td>
+        <td>$+, -, \times, \div$ (true 0)</td>
+        <td>All above + Ratios</td>
+        <td>Min-Max $[0,1]$ or Z-Score</td>
+        <td>Histogram / Density / Boxplot</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>B. Pair of Columns (Bivariate Relationship)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Feature Pair</th>
+        <th>Statistical Test</th>
+        <th>Decision Rule</th>
+        <th>Best Visualization</th>
+        <th>Key Limitation / Exam Trap</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Numeric + Numeric</strong></td>
+        <td>Sample <strong>Covariance</strong> &amp; <strong>Pearson $r$</strong></td>
+        <td>$|r| \to 1$ strong linear; $r \approx 0$ no linear relation</td>
+        <td><strong>Scatterplot</strong> (+color = 3rd Cat dim) &amp; <strong>Heatmap</strong></td>
+        <td><strong>Linear only!</strong> Slide P083 typo says "covariance $\in [-1,1]$" — that's <em>correlation</em>!</td>
+      </tr>
+      <tr>
+        <td><strong>Categorical + Numeric</strong></td>
+        <td><strong>One-Way ANOVA</strong> (<code>f_oneway</code>)</td>
+        <td>High $F = \frac{\text{Var}_{\text{between}}}{\text{Var}_{\text{within}}}$, <strong>$p &lt; 0.05$</strong> $\to$ reject $H_0$</td>
+        <td><strong>Grouped Boxplot</strong> (robust) or <strong>Ridgeline</strong></td>
+        <td>Assumes normality + equal var; <strong>fails on concentric "donut" classes</strong> (L2 01:38:20).</td>
+      </tr>
+      <tr>
+        <td><strong>Categorical + Categorical</strong></td>
+        <td><strong>Chi-Square</strong> (<code>chi2_contingency</code>)</td>
+        <td>High $\chi^2 = \sum \frac{(f_o - f_e)^2}{f_e}$, <strong>$p &lt; 0.05$</strong> $\to$ reject $H_0$</td>
+        <td><strong>Clustered Bar</strong> or <strong>100% Stacked Bar</strong></td>
+        <td>Compare <strong>proportions</strong>, NOT raw bar heights! Put cause/condition on X-axis.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Section 3: Collapsible Hand-Calc Drills (FRA371 Style) -->
+  <h2>3. Guaranteed Hand-Calculation Drills (Click to Reveal)</h2>
+
+  <details>
+    <summary>Drill 1: RV Transform &amp; Expectation / Variance — $X \sim \mathrm{Bernoulli}(p)$, $Y = 2X - 1$ (P016, P024)</summary>
+    <div class="details-body">
+      <ol>
+        <li><strong>List original table:</strong> $X \in \{1, 0\}$ with $P(X=1)=p$, $P(X=0)=1-p$.</li>
+        <li><strong>Transform values (probabilities stay identical!):</strong>
+          <ul>
+            <li>When $X=1 \implies Y = 2(1)-1 = 1$ with probability $p$.</li>
+            <li>When $X=0 \implies Y = 2(0)-1 = -1$ with probability $1-p$.</li>
+          </ul>
+        </li>
+        <li><strong>Expectation:</strong> $E[Y] = 1(p) + (-1)(1-p) = 2p - 1$. (Matches linearity: $2E[X]-1 = 2p-1$.)</li>
+        <li><strong>Variance (computational shortcut):</strong> $E[Y^2] = 1^2(p) + (-1)^2(1-p) = 1$, so $\mathrm{Var}(Y) = E[Y^2] - (E[Y])^2 = 1 - (2p-1)^2 = 4p(1-p)$. (Matches $\mathrm{Var}(2X-1) = 2^2\mathrm{Var}(X) = 4p(1-p)$!)</li>
+      </ol>
+    </div>
+  </details>
+
+  <details>
+    <summary>Drill 2: Sample Covariance vs. Pearson Correlation — IQ &amp; Job Performance (P080, P084)</summary>
+    <div class="details-body">
+      <ol>
+        <li>Compute means $\bar{x} = 111.5$, $\bar{y} = 11.7$ and sample SDs $s_X = 9.70$, $s_Y = 2.71$ (dividing by $n - 1 = 9$, NOT $n = 10$!).</li>
+        <li>Sum cross-deviations: $\sum_{i=1}^{10} (x_i - \bar{x})(y_i - \bar{y}) = 104.5$.</li>
+        <li><strong>Sample Covariance:</strong> $\mathrm{cov}(X,Y) = \frac{104.5}{10 - 1} = 11.61$ (unbounded; positive trend).</li>
+        <li><strong>Pearson Correlation:</strong> $\mathrm{corr}(X,Y) = \frac{11.61}{9.70 \times 2.71} = \frac{11.61}{26.287} = 0.44 \in [-1, +1]$.</li>
+      </ol>
+    </div>
+  </details>
+
+  <details>
+    <summary>Drill 3: Hand-Computing Chi-Square ($\chi^2$) from a Contingency Table (P093–P097 | L2 01:54:50)</summary>
+    <div class="details-body">
+      <ol>
+        <li>Build the observed count table ($f_o$) with <strong>Row Totals</strong>, <strong>Column Totals</strong>, and <strong>Grand Total $N$</strong>.</li>
+        <li>For every cell $(r, c)$, compute expected frequency under independence:
+          $$f_e = N \cdot \frac{\text{Row Total}_r}{N} \cdot \frac{\text{Col Total}_c}{N} = \frac{\text{Row Total}_r \times \text{Col Total}_c}{N}$$
+        </li>
+        <li>Sum across all cells:
+          $$\chi^2 = \sum \frac{(f_o - f_e)^2}{f_e}$$
+        </li>
+        <li>Decision: High $\chi^2$ and $p &lt; 0.05 \implies$ reject $H_0$ (the two categorical variables are significantly associated).</li>
+      </ol>
+    </div>
+  </details>
+
+</div>
+
+<script>
+const NODES = [
+  {
+    id:"N01", num:1, pillar:"p1", lec:"L1", pages:"P004", ts:"L1 00:03:49–00:13:17",
+    title:"Population vs. Sample", short:"Fixed μ vs Random x̄", x:60, y:68, hasFormula:false, hasTrap:true,
+    skeleton:[
+      "<strong>Population parameter</strong> ($\\mu, \\sigma^2$): fixed true number describing the entire population.",
+      "<strong>Sample statistic</strong> ($\\bar{x}, s^2$): estimate computed from a randomly drawn sample."
+    ],
+    video:[
+      "Prof calls $\\mu$ <em>'God's secret'</em> — fixed and deterministic, never random, but impossible to collect for everyone (e.g., all KMUTT salaries).",
+      "$\\bar{x}$ IS random because every student sampling gets a different subset.",
+      "Every ML model trained on sampled data inherits sampling randomness — that's why deploying ML is called <strong>Inference</strong> (L1 01:36:32)."
+    ],
+    trap:"Never confuse notation: $\\mu, \\sigma^2$ = fixed population parameter; $\\bar{x}, s^2$ = random sample statistic."
+  },
+  {
+    id:"N02", num:2, pillar:"p1", lec:"L1", pages:"P005–P008", ts:"L1 00:14:52–00:28:56",
+    title:"Random Variable (RV)", short:"Function: Event → Number", x:60, y:186, hasFormula:false, hasTrap:true,
+    skeleton:[
+      "A <strong>function</strong> mapping outcomes of a random event (Domain = Sample Space) to Numbers (Range).",
+      "Notation: <strong>UPPERCASE</strong> ($X, Y, Z$) = RV; <strong>lowercase</strong> ($x, y, z$) = regular/fixed value.",
+      "Math with RVs: $Y = \\frac{X_1 + X_2 + X_3}{3}$ is itself a Random Variable."
+    ],
+    video:[
+      "Sampling 3 DS students from 100: Domain = all samples of size 3; Range = $\\{0, 1, 2, 3\\}$.",
+      "Prof's 'multiverse' intuition: each sampled student's grade $X_i$ is random, so their average $Y$ varies across multiverses."
+    ],
+    trap:"EXAM ALERT (L1 00:19:34, 00:22:35): Prof explicitly said the exam gives an Event and asks you to define the RV — write Domain, Range, and mapping function cleanly with sensible integers (0, 1, 2, 3)."
+  },
+  {
+    id:"N03", num:3, pillar:"p1", lec:"L1", pages:"P009–P014", ts:"L1 00:29:18–00:45:42",
+    title:"Distributions & Prob = Area", short:"Discrete PMF vs Continuous PDF", x:60, y:304, hasFormula:true, hasTrap:true,
+    skeleton:[
+      "Needs 2 things: (1) Possible values, (2) Probabilities $\\in [0,1]$ with $\\sum_x P(X=x) = 1$.",
+      "<strong>Discrete:</strong> Probability table / bars. <strong>Continuous:</strong> Density curve (PDF), Probability = Area under curve (total area = $1$).",
+      "<strong>Empirical vs. True:</strong> 3 coin flips $\\{H,H,T\\} \\implies$ empirical $2/3$ vs true $0.5$."
+    ],
+    video:[
+      "Why Continuous uses Density: a single point has width $0 \\implies$ area $= 0 \\implies P(X=c) = 0$; must compute over an interval (L1 00:43:58).",
+      "Training ML on small/biased empirical samples breaks Generalization (L1 00:38:26)."
+    ],
+    trap:"EXAM ALERT (L1 00:31:49): Expect a question to build a distribution table and read $P(X < 6)$ vs $P(X \\le 6)$ carefully!"
+  },
+  {
+    id:"N04", num:4, pillar:"p1", lec:"L1", pages:"P015–P018", ts:"L1 00:46:04–00:55:29",
+    title:"Common Distributions", short:"Bernoulli(p), Normal(μ,σ²)", x:60, y:422, hasFormula:true, hasTrap:true,
+    skeleton:[
+      "<strong>Bernoulli($p$):</strong> $X \\in \\{0,1\\}$, $P(X=1)=p$, $P(X=0)=1-p$ ('indicator RV').",
+      "<strong>Binomial($n,p$)</strong>, <strong>Categorical</strong>, <strong>Uniform$[a,b]$</strong> (flat density $\\frac{1}{b-a}$).",
+      "<strong>Normal($\\mu, \\sigma^2$):</strong> $68.3\\%$ ($\\pm 1\\sigma$), $95.5\\%$ ($\\pm 2\\sigma$), $99.7\\%$ ($\\pm 3\\sigma$)."
+    ],
+    video:[
+      "Transform exercise (P016): $X \\sim \\mathrm{Bernoulli}(p)$, $Y = 2X - 1 \\implies$ outcomes become $\\{1, -1\\}$, probabilities STAY $p$ and $1-p$!",
+      "$\\pm 3\\sigma$ rule is used in ML to flag/filter abnormal outliers (L1 00:54:22).",
+      "Prof skipped heavy Binomial/Categorical formulas — focus on Bernoulli, Uniform area, and Normal (L1 00:49:57)."
+    ],
+    trap:"EXAM TRAP (L1 00:52:28): In $\\mathcal{N}(\\mu, \\sigma^2)$, the 2nd parameter is VARIANCE ($\\sigma^2$), NOT Standard Deviation ($\\sigma$)!"
+  },
+  {
+    id:"N05", num:5, pillar:"p1", lec:"L1", pages:"P019–P026", ts:"L1 00:55:59–01:15:05",
+    title:"Expectation & Variance", short:"E[X], Var(X)=E[X²]−E[X]²", x:320, y:186, hasFormula:true, hasTrap:true,
+    skeleton:[
+      "$E[X] = \\sum_x x \\cdot P(X=x)$ (weighted average; same units as $X$).",
+      "$\\mathrm{Var}(X) = E[(X - E[X])^2] = E[X^2] - (E[X])^2$ (squared units).",
+      "$\\mathrm{SD}(X) = \\sqrt{\\mathrm{Var}(X)}$. If $E[X]=0$, then $\\mathrm{Var}(X) = E[X^2]$."
+    ],
+    video:[
+      "$E[X]$ does NOT have to be a possible outcome of $X$ (fair coin $= 0.5$; die $= 3.5$).",
+      "Why it matters in ML/RL: Loss functions (MSE) are written as Expectations $E[\\cdot]$ (L1 01:12:38)."
+    ],
+    trap:"EXAM TRAP (L1 00:58:59): $E[X]$ and $\\mathrm{Var}(X)$ are FIXED CONSTANTS, NOT Random Variables!"
+  },
+  {
+    id:"N06", num:6, pillar:"p1", lec:"L1", pages:"P027–P032", ts:"L1 01:15:12–01:22:53",
+    title:"Functions of RVs & Linearity", short:"E[aX+b], Var(aX+b)=a²Var(X)", x:320, y:304, hasFormula:true, hasTrap:true,
+    skeleton:[
+      "$E[aX + b] = aE[X] + b$ and $E[X + Y] = E[X] + E[Y]$ (always!).",
+      "$\\mathrm{Var}(aX + b) = a^2\\mathrm{Var}(X)$ (shift $+b$ disappears; scale $a$ squares).",
+      "$\\mathrm{Var}(X + Y) = \\mathrm{Var}(X) + \\mathrm{Var}(Y) + 2\\mathrm{Cov}(X,Y)$."
+    ],
+    video:[
+      "Mental model (L1 01:16:37): 1,000 samples of Age = 1,000 distinct RVs $X_1, \\dots, X_{1000}$, NOT 1 RV!",
+      "Functions of multiple RVs (mean, max, count) are still Random Variables."
+    ],
+    trap:"Non-linear $g(X)$: $E[g(X)] \\neq g(E[X])$ in general; Variance is NOT linear (scaling by $a$ multiplies Var by $a^2$)."
+  },
+  {
+    id:"N07", num:7, pillar:"p1", lec:"L1", pages:"P032–P033", ts:"L1 01:22:53–01:27:42",
+    title:"Covariance & Correlation (RV)", short:"Linear co-movement", x:320, y:422, hasFormula:true, hasTrap:true,
+    skeleton:[
+      "$\\mathrm{Cov}(X,Y) = E[(X - E[X])(Y - E[Y])] \\in (-\\infty, +\\infty)$; $\\mathrm{Cov}(X,X) = \\mathrm{Var}(X)$.",
+      "$\\mathrm{Corr}(X,Y) = \\frac{\\mathrm{Cov}(X,Y)}{\\mathrm{SD}(X)\\,\\mathrm{SD}(Y)} \\in [-1, +1]$."
+    ],
+    video:[
+      "Covariance is hard to interpret alone because it's unbounded; dividing by $\\mathrm{SD}(X)\\mathrm{SD}(Y)$ scales it to $[-1, +1]$."
+    ],
+    trap:"EXAM ALERT (L1 01:24:20, 01:27:02): (1) Never mix up Cov vs Corr when answering! (2) $\\mathrm{Cov}=0$ only means NO LINEAR relationship — non-linear relationships can still exist!"
+  },
+  {
+    id:"N08", num:8, pillar:"p1", lec:"L1", pages:"P034", ts:"L1 01:27:53–01:35:19",
+    title:"Equal vs. Identical vs. i.i.d.", short:"Indep + Same Distribution", x:320, y:540, hasFormula:false, hasTrap:false,
+    skeleton:[
+      "<strong>Equal ($X=Y$):</strong> $X(s)=Y(s)$ for every sample $s$.",
+      "<strong>Identically Distributed:</strong> Same distribution, not necessarily equal (e.g., die $X$ vs $Y = 7 - X$).",
+      "<strong>i.i.d.:</strong> Identically distributed + Independent (knowing $X$ tells nothing about $Y$)."
+    ],
+    video:[
+      "Ideal ML training data must be i.i.d. so samples don't leak/depend on each other (L1 01:32:46)."
+    ],
+    trap:""
+  },
+  {
+    id:"N09", num:9, pillar:"p1", lec:"L1", pages:"P035–P041", ts:"L1 01:35:19–02:01:05",
+    title:"Sample Mean, SE & CLT", short:"E[X̄]=μ, SE=σ/√n, X̄ → Normal", x:320, y:658, hasFormula:true, hasTrap:true,
+    skeleton:[
+      "i.i.d. sample $X_1,\\dots,X_n$: $\\bar{X} = \\frac{1}{n}\\sum_{i=1}^n X_i$ (an RV!).",
+      "$E[\\bar{X}] = \\mu$, $\\mathrm{Var}(\\bar{X}) = \\frac{\\sigma^2}{n}$, $\\mathrm{SE} = \\frac{\\sigma}{\\sqrt{n}}$.",
+      "<strong>CLT:</strong> For large $n$ ($\\ge 30$ if symmetric; larger if skewed), $\\bar{X} \\approx \\mathcal{N}(\\mu, \\sigma^2/n)$."
+    ],
+    video:[
+      "Why collect more data? As $n \\to \\infty$, $\\mathrm{Var}(\\bar{X}) = \\sigma^2/n \\to 0$, so $\\bar{X}$ locks onto $\\mu$ (L1 01:54:28).",
+      "SD = spread of data; SE = uncertainty of the estimated mean ($4\\times n$ cuts SE in half)."
+    ],
+    trap:"HUGE EXAM TRAP (L1 01:59:49): CLT does NOT make the raw data Normal! It makes the SAMPLE MEAN ($\\bar{X}$) Normal."
+  },
+  {
+    id:"N10", num:10, pillar:"p2", lec:"L2", pages:"P043–P044", ts:"L2 00:06:06–00:09:49",
+    title:"Data Matrix (n × d)", short:"Rows = Samples | Cols = Features", x:635, y:68, hasFormula:true, hasTrap:false,
+    skeleton:[
+      "Tabular ML matrix $D \\in \\mathbb{R}^{n \\times d}$.",
+      "Row $\\mathbf{x}_i = (x_{i1},\\dots,x_{id})$ = sample/instance. Column $X_j$ = feature/attribute."
+    ],
+    video:[
+      "Slice by row when feeding samples to a model; slice by column to inspect feature distributions (L2 00:09:08).",
+      "Slide P044 typo: $x_{1jj}$ has an extra $j$ — ignore it (L2 00:09:27)."
+    ],
+    trap:""
+  },
+  {
+    id:"N11", num:11, pillar:"p2", lec:"L2", pages:"P045–P049", ts:"L2 00:09:57–00:24:17",
+    title:"Data Types & 4 Scales", short:"Nominal, Ordinal | Interval, Ratio", x:635, y:205, hasFormula:false, hasTrap:true,
+    skeleton:[
+      "<strong>Categorical:</strong> Nominal (unordered, $=$) vs Ordinal (ordered, $=, <, >$).",
+      "<strong>Numeric:</strong> Discrete vs Continuous; Interval ($+,-$ no true 0: $^\\circ\\text{C}$) vs Ratio (true 0, $\\times,\\div$: Age, Kelvin)."
+    ],
+    video:[
+      "How to distinguish Ordinal vs Discrete Numeric (L2 00:16:12): Does $4 + 3 = 7$ make sense? If NO $\\implies$ Ordinal!",
+      "Nominal cannot compute Median (unsortable) or Mean (gender mean $0.8$ makes no sense, L2 00:21:20)."
+    ],
+    trap:"EXAM ALERT (L2 00:23:35, 01:58:12): Exam gives an UNLABELED dataset — you MUST identify each column's exact scale first!"
+  },
+  {
+    id:"N12", num:12, pillar:"p2", lec:"L2", pages:"P050–P052", ts:"L2 00:24:17–00:31:35",
+    title:"Categorical Encoding", short:"One-Hot vs Ordinal", x:635, y:342, hasFormula:false, hasTrap:true,
+    skeleton:[
+      "<strong>Nominal $\\to$ One-Hot Encoding:</strong> 1 col ($k$ classes) $\\to k$ binary ($0/1$) cols.",
+      "<strong>Ordinal $\\to$ Ordinal Encoding:</strong> Ordered integers $1, 2, \\dots, k$."
+    ],
+    video:[
+      "Why One-Hot for Nominal (L2 00:27:18–00:29:32)? Label encoding $0,1,2$ creates fake distances ($|0-2|=2$ vs $|0-1|=1$). One-Hot makes every pair equidistant unit vectors!",
+      "Not needed for pure descriptive stats (Mode / Bar Plot) — only for ML models."
+    ],
+    trap:"Never use Ordinal ($0,1,2$) on Nominal features like Hair Color or Gender — it injects false order!"
+  },
+  {
+    id:"N13", num:13, pillar:"p2", lec:"L2", pages:"P053–P054", ts:"L2 00:31:52–00:39:05",
+    title:"Normalization & Standardization", short:"Min-Max [0,1] vs Z-Score", x:635, y:479, hasFormula:true, hasTrap:false,
+    skeleton:[
+      "<strong>Min-Max Normalization:</strong> $x_{\\text{norm}} = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}} \\in [0, 1]$ (preserves shape).",
+      "<strong>Z-Score Standardization:</strong> $x_{\\text{std}} = \\frac{x - \\bar{x}}{\\mathrm{SD}}$ (mean $= 0$, SD $= 1$; unbounded)."
+    ],
+    video:[
+      "Classical ML defaults to Min-Max; Deep Learning / CNNs prefer Standardization to keep activations centered around 0 (L2 00:37:46).",
+      "Skip scaling if you are only doing single-feature EDA."
+    ],
+    trap:""
+  },
+  {
+    id:"N14", num:14, pillar:"p2", lec:"L2", pages:"P055–P064", ts:"L2 00:39:05–00:57:09",
+    title:"Data Quality & Cleaning", short:"Types, Missing Values, Duplicates", x:635, y:616, hasFormula:true, hasTrap:true,
+    skeleton:[
+      "6 Quality rules: Accurate/Precise, Complete, Consistent, Valid, Uniform, Unique.",
+      "<strong>Inconsistent Types:</strong> unify (e.g. '1' $\\to$ 'Good').",
+      "<strong>Missing Values:</strong> Drop OR Mean/Median, Regression ($\\hat{y} = \\beta_1 x + \\beta_0$), Hot-Deck (nearest neighbor).",
+      "<strong>Duplicates:</strong> keep most accurate/up-to-date record."
+    ],
+    video:[
+      "Hot-Deck computes distance (KNN idea) to borrow values from the most similar row (L2 00:55:36).",
+      "Use Regression Imputation only when scatterplot shows a clear trend with another feature (L2 00:52:14)."
+    ],
+    trap:"EXAM TRAP (L2 00:45:09–00:49:17): Don't blindly impute with Mean! Check (1) Skew $\\to$ use Median, and (2) Pattern vs another feature $\\to$ use Regression!"
+  },
+  {
+    id:"N15", num:15, pillar:"p3", lec:"L2", pages:"P065–P077", ts:"L2 00:57:18–01:10:32",
+    title:"Univariate Descriptive Stats", short:"Mean/Med/Mode, SD, Skew, Kurtosis", x:960, y:145, hasFormula:true, hasTrap:true,
+    skeleton:[
+      "<strong>Center:</strong> Mean $\\bar{x}$, Median (outlier-robust), Mode.",
+      "<strong>Spread:</strong> $s = \\sqrt{\\frac{1}{n-1}\\sum_{i=1}^n (x_i - \\bar{x})^2}$, Variance $= s^2$.",
+      "<strong>Shape:</strong> Skewness (Normal$=0$; +skew: $\\text{Mode}<\\text{Med}<\\text{Mean}$), Kurtosis (Normal excess$=0$; high = tall peak / low SD)."
+    ],
+    video:[
+      "Goldilocks SD for ML (L2 01:03:43): SD $\\approx 0$ means constant feature (useless!); too flat = no pattern.",
+      "If Mean and Median diverge strongly $\\implies$ skewed distribution $\\implies$ trust Median, not Mean."
+    ],
+    trap:"Sample SD divides by $(n-1)$, NOT $n$! And never compute Mean on Nominal/Ordinal columns."
+  },
+  {
+    id:"N16", num:16, pillar:"p3", lec:"L2", pages:"P078–P086", ts:"L2 01:10:32–01:18:27",
+    title:"Num–Num: Cov, Corr & Heatmap", short:"Pearson r ∈ [-1,1], Diag = Var", x:960, y:310, hasFormula:true, hasTrap:true,
+    skeleton:[
+      "$\\mathrm{cov}(X,Y) = \\frac{1}{n-1}\\sum_{i=1}^n (x_i - \\bar{x})(y_i - \\bar{y}) \\in (-\\infty,+\\infty)$",
+      "$\\mathrm{corr}(X,Y) = \\frac{\\mathrm{cov}(X,Y)}{s_X s_Y} \\in [-1, +1]$",
+      "<strong>Covariance Matrix:</strong> diagonal $= \\mathrm{Var}(X_i)$; visualize with Correlation Heatmap."
+    ],
+    video:[
+      "Numeric features ONLY — including Nominal columns in a heatmap is invalid (L2 01:17:45).",
+      "Measures LINEAR relationship only."
+    ],
+    trap:"SLIDE TYPO ON P083! Slide P083 says 'value of covariance lies between -1 and +1' — WRONG! That's CORRELATION; Covariance is $(-\\infty, +\\infty)$."
+  },
+  {
+    id:"N17", num:17, pillar:"p3", lec:"L2", pages:"P087–P092", ts:"L2 01:19:35–01:40:41",
+    title:"Cat–Num: One-Way ANOVA", short:"F = Var_between / Var_within", x:960, y:475, hasFormula:true, hasTrap:true,
+    skeleton:[
+      "$H_0$: all group means equal; $H_1$: $\\ge 1$ group mean differs.",
+      "$F = \\frac{\\text{Var}(\\text{between groups})}{\\text{Var}(\\text{within groups})}$.",
+      "High $F$ + $p < 0.05 \\implies$ significant difference (<code>scipy.stats.f_oneway</code>)."
+    ],
+    video:[
+      "Intuition (L2 01:32:56): High $F$ = groups far apart (high Between) & tightly packed (low Within).",
+      "Assumes Normality + equal variance per group $\\implies$ ALWAYS pair with Boxplot."
+    ],
+    trap:"EXAM TRAP (L2 01:38:20): Prof's 'Donut' example — concentric classes share the exact same mean, so ANOVA fails ($p>0.05$) even though they're strongly related non-linearly!"
+  },
+  {
+    id:"N18", num:18, pillar:"p3", lec:"L2", pages:"P093–P099", ts:"L2 01:40:41–01:58:46",
+    title:"Cat–Cat: Crosstab & Chi-Square", short:"χ² = Σ(fo−fe)²/fe, p < 0.05", x:960, y:640, hasFormula:true, hasTrap:true,
+    skeleton:[
+      "$H_0$: no relationship; $H_1$: variables are related (<code>pd.crosstab</code> + <code>chi2_contingency</code>).",
+      "$\\chi^2 = \\sum \\frac{(f_o - f_e)^2}{f_e}$, where $f_e = \\frac{\\text{Row Total} \\times \\text{Col Total}}{N}$.",
+      "High $\\chi^2$ + $p < 0.05 \\implies$ statistically significant association."
+    ],
+    video:[
+      "Hand-calc walkthrough (L2 01:54:50): build count table $\\to$ compute $f_e$ per cell $\\to$ sum $(f_o-f_e)^2/f_e$.",
+      "Put cause/input on X-axis (Gender $\\to$ Loan Approval) so interpretation makes sense (L2 01:50:26)."
+    ],
+    trap:"EXAM TRAP (L2 01:48:42): NEVER judge Cat–Cat association by raw bar heights! Compare PROPORTIONS ($2:5$ and $4:10$ are identical ratios = independent)."
+  },
+  {
+    id:"N19", num:19, pillar:"p4", lec:"L2", pages:"P100–P111", ts:"L2 01:58:50–02:06:42",
+    title:"Basic Data Visualization", short:"Hist, Box, Scatter, Bar Suite", x:1280, y:310, hasFormula:true, hasTrap:false,
+    skeleton:[
+      "<strong>1 Num:</strong> Histogram (bins), Density (KDE), Boxplot ($\\mathrm{IQR}=Q_3-Q_1$, whiskers $\\pm 1.5\\,\\mathrm{IQR}$).",
+      "<strong>Cat+Num:</strong> Grouped Boxplot, Ridgeline Plot.",
+      "<strong>2 Num:</strong> Scatterplot (+color for 3rd Cat dim!), Heatmap (for Corr/Cov).",
+      "<strong>Cat / Cat+Cat:</strong> Bar, Clustered Bar, Stacked Bar, 100% Stacked Bar."
+    ],
+    video:[
+      "Exam may ask you to sketch/interpret a Histogram or select the right plot for a data-type pair (L2 01:59:43).",
+      "For Heatmap in this class, stick to Correlation/Covariance matrices (L2 02:04:42)."
+    ],
+    trap:""
+  },
+  {
+    id:"N20", num:20, pillar:"p4", lec:"L2", pages:"P112–P113", ts:"L2 02:06:43–02:09:25",
+    title:"Deceptive Statistics", short:"Anscombe's Quartet (End of Exam)", x:1280, y:520, hasFormula:false, hasTrap:true,
+    skeleton:[
+      "<strong>Anscombe's Quartet:</strong> 4 datasets with IDENTICAL Mean($x$), Mean($y$), SD($x$), SD($y$), Pearson $r \\approx 0.82$, and Linear Regression line.",
+      "(i) Clean linear, (ii) Non-linear curve, (iii) Linear + 1 outlier, (iv) Constant $x$ + 1 leverage outlier."
+    ],
+    video:[
+      "Final exam scope boundary (L2 02:09:16) — Regression (P114+) is NOT on this test.",
+      "Core lesson: Descriptive Statistics can become Deceptive Statistics — ALWAYS pair numbers with visual plots!"
+    ],
+    trap:"Classic exam conceptual question: 'Why can't we trust Mean, SD, and $r = 0.82$ alone?' $\\implies$ Cite Anscombe's Quartet (non-linearity, outliers, zero-variance leverage)."
+  }
+];
+
+const EDGES = [
+  ["N01","N02"], ["N02","N03"], ["N03","N04"], ["N03","N05"], ["N04","N05"],
+  ["N05","N06"], ["N06","N07"], ["N07","N08"], ["N06","N09"], ["N08","N09"], ["N04","N09"],
+  ["N09","N10"], ["N10","N11"], ["N11","N12"], ["N11","N13"], ["N05","N13"], ["N10","N14"], ["N11","N14"],
+  ["N14","N15"], ["N11","N15"], ["N05","N15"],
+  ["N07","N16"], ["N15","N16"], ["N11","N16"],
+  ["N15","N17"], ["N11","N17"],
+  ["N11","N18"],
+  ["N15","N19"], ["N16","N19"], ["N17","N19"], ["N18","N19"],
+  ["N19","N20"], ["N16","N20"]
+];
+
+const PILLARS = [
+  { id:"p1", label:"PILLAR 1: Basic Probabilities & Sampling (L1 | P003–P041)", x:35,  y:24, w:540, h:725, color:"#2563eb" },
+  { id:"p2", label:"PILLAR 2: Data Rep & Prep (L2 | P042–P064)",               x:605, y:24, w:290, h:725, color:"#7c3aed" },
+  { id:"p3", label:"PILLAR 3: Descriptive & Tests (L2 | P065–P099)",           x:930, y:24, w:290, h:725, color:"#16a34a" },
+  { id:"p4", label:"PILLAR 4: Viz & Deceptive (L2 | P100–P113)",               x:1250,y:24, w:290, h:725, color:"#ea580c" }
+];
+
+const COLORS = { p1:"#2563eb", p2:"#7c3aed", p3:"#16a34a", p4:"#ea580c" };
+const BADGE_CLS = { p1:"badge-blue", p2:"badge-violet", p3:"badge-success", p4:"badge-amber" };
+const NW = 230, NH = 72;
+
+const nodeMap = Object.fromEntries(NODES.map(n => [n.id, n]));
+const vp = document.getElementById("viewport");
+const svgNS = "http://www.w3.org/2000/svg";
+function el(tag, attrs={}, text="") {
+  const e = document.createElementNS(svgNS, tag);
+  for (const [k,v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (text) e.textContent = text;
+  return e;
+}
+
+// Draw Pillar backdrop boxes
+PILLARS.forEach(p => {
+  vp.appendChild(el("rect", { class:"pillar-box", x:p.x, y:p.y, width:p.w, height:p.h, stroke:p.color, "stroke-opacity":"0.45" }));
+  vp.appendChild(el("text", { x:p.x+14, y:p.y+22, fill:p.color, "font-size":"12", "font-weight":"700" }, p.label));
+});
+
+// Draw Edges
+const edgeEls = [];
+EDGES.forEach(([a,b]) => {
+  const na = nodeMap[a], nb = nodeMap[b];
+  let x1, y1, x2, y2, d;
+  if (Math.abs(na.x - nb.x) < 40) {
+    x1 = na.x + NW/2; y1 = na.y + NH;
+    x2 = nb.x + NW/2; y2 = nb.y;
+    const midY = (y1 + y2)/2;
+    d = `M ${x1} ${y1} C ${x1} ${midY}, ${x2} ${midY}, ${x2} ${y2}`;
+  } else {
+    x1 = na.x + NW; y1 = na.y + NH/2;
+    x2 = nb.x; y2 = nb.y + NH/2;
+    const dx = Math.max(40, (x2 - x1)*0.45);
+    d = `M ${x1} ${y1} C ${x1+dx} ${y1}, ${x2-dx} ${y2}, ${x2} ${y2}`;
+  }
+  const path = el("path", { class:"edge", d, "marker-end":"url(#arr)", "data-from":a, "data-to":b });
+  vp.appendChild(path);
+  edgeEls.push({ a, b, el: path });
+});
+
+// Draw Nodes
+const nodeEls = {};
+NODES.forEach(n => {
+  const g = el("g", { class:"node-g", transform:`translate(${n.x},${n.y})`, "data-id":n.id });
+  const col = COLORS[n.pillar];
+  g.appendChild(el("rect", { class:"node-rect", width:NW, height:NH }));
+  g.appendChild(el("rect", { x:0, y:0, width:6, height:NH, rx:3, fill:col }));
+  g.appendChild(el("text", { x:14, y:21, fill:col, "font-size":"10.5", "font-weight":"700" }, `${n.num}. ${n.pages} · ${n.lec}`));
+  if (n.hasTrap) {
+    g.appendChild(el("rect", { x:NW-48, y:8, width:38, height:16, rx:4, fill:"#fef2f2", stroke:"#fecaca", "stroke-width":"1" }));
+    g.appendChild(el("text", { x:NW-29, y:19, fill:"#dc2626", "font-size":"9", "font-weight":"700", "text-anchor":"middle" }, "TRAP"));
+  }
+  g.appendChild(el("text", { x:14, y:41, fill:"#0f172a", "font-size":"12.8", "font-weight":"700" }, n.title));
+  g.appendChild(el("text", { x:14, y:59, fill:"#64748b", "font-size":"10.8" }, n.short));
+  g.addEventListener("click", (e) => { e.stopPropagation(); selectNode(n.id); });
+  vp.appendChild(g);
+  nodeEls[n.id] = g;
+});
+
+function renderMathIn(target) {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(target, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "$", right: "$", display: false }
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+function selectNode(id) {
+  const n = nodeMap[id];
+  Object.values(nodeEls).forEach(g => g.classList.remove("selected"));
+  nodeEls[id].classList.add("selected");
+
+  edgeEls.forEach(ed => {
+    ed.el.classList.remove("hi-in","hi-out");
+    ed.el.setAttribute("marker-end", "url(#arr)");
+    if (ed.b === id) { ed.el.classList.add("hi-in"); ed.el.setAttribute("marker-end","url(#arr-in)"); }
+    if (ed.a === id) { ed.el.classList.add("hi-out"); ed.el.setAttribute("marker-end","url(#arr-out)"); }
+  });
+
+  document.getElementById("d-badges").innerHTML = `
+    <span class="badge ${BADGE_CLS[n.pillar]}">${n.pillar.toUpperCase()}</span>
+    <span class="pdf-ref">${n.pages} · ${n.ts}</span>
+    ${n.hasTrap ? '<span class="badge badge-primary">Exam Trap</span>' : ''}
+  `;
+  document.getElementById("d-title").textContent = `${n.num}. ${n.title}`;
+  document.getElementById("d-skeleton").innerHTML = `<ul>${n.skeleton.map(s=>`<li>${s}</li>`).join("")}</ul>`;
+  document.getElementById("d-video").innerHTML = `<ul>${n.video.map(s=>`<li>${s}</li>`).join("")}</ul>`;
+
+  const trapWrap = document.getElementById("d-trap-wrap");
+  if (n.trap) {
+    trapWrap.style.display = "block";
+    document.getElementById("d-trap").innerHTML = n.trap;
+  } else {
+    trapWrap.style.display = "none";
+  }
+
+  const ins = EDGES.filter(e => e[1] === id).map(e => nodeMap[e[0]]);
+  const outs = EDGES.filter(e => e[0] === id).map(e => nodeMap[e[1]]);
+  document.getElementById("d-in").innerHTML = ins.length
+    ? ins.map(x => `<span class="nav-pill in" onclick="selectNode('${x.id}')">← ${x.num}. ${x.title}</span>`).join("")
+    : `<span style="font-size:12px;color:var(--text-muted)">Root of course pipe</span>`;
+  document.getElementById("d-out").innerHTML = outs.length
+    ? outs.map(x => `<span class="nav-pill out" onclick="selectNode('${x.id}')">${x.num}. ${x.title} →</span>`).join("")
+    : `<span style="font-size:12px;color:var(--text-muted)">End of Exam Scope (P113)</span>`;
+
+  renderMathIn(document.getElementById("drawer"));
+}
+window.selectNode = selectNode;
+
+// Filters & Search
+let activeFilter = "all";
+const searchEl = document.getElementById("search");
+function applyFilters() {
+  const q = searchEl.value.trim().toLowerCase();
+  const visible = new Set();
+  NODES.forEach(n => {
+    let ok = true;
+    if (["p1","p2","p3","p4"].includes(activeFilter)) ok = n.pillar === activeFilter;
+    else if (activeFilter === "trap") ok = n.hasTrap;
+    else if (activeFilter === "formula") ok = n.hasFormula;
+    else if (["L1","L2"].includes(activeFilter)) ok = n.lec === activeFilter;
+    if (ok && q) {
+      const hay = (n.title + " " + n.short + " " + n.pages + " " + n.skeleton.join(" ") + " " + n.video.join(" ") + " " + n.trap).toLowerCase();
+      ok = hay.includes(q);
+    }
+    nodeEls[n.id].classList.toggle("dim", !ok);
+    if (ok) visible.add(n.id);
+  });
+  edgeEls.forEach(ed => {
+    ed.el.classList.toggle("dim", !(visible.has(ed.a) && visible.has(ed.b)));
+  });
+}
+document.querySelectorAll("#filters .chip").forEach(c => {
+  c.addEventListener("click", () => {
+    document.querySelectorAll("#filters .chip").forEach(x => x.classList.remove("active"));
+    c.classList.add("active");
+    activeFilter = c.dataset.f;
+    applyFilters();
+  });
+});
+searchEl.addEventListener("input", applyFilters);
+
+// Pan & Zoom
+let tx = 10, ty = 10, sc = 0.52, dragging = false, sx = 0, sy = 0;
+const wrap = document.getElementById("canvas-wrap");
+function updateTransform() { vp.setAttribute("transform", `translate(${tx},${ty}) scale(${sc})`); }
+function fitView() {
+  const rect = wrap.getBoundingClientRect();
+  const gw = 1575, gh = 770;
+  sc = Math.min((rect.width - 24) / gw, (rect.height - 36) / gh, 1.0);
+  tx = (rect.width - gw * sc) / 2;
+  ty = (rect.height - gh * sc) / 2;
+  updateTransform();
+}
+wrap.addEventListener("mousedown", e => { dragging = true; sx = e.clientX - tx; sy = e.clientY - ty; });
+window.addEventListener("mousemove", e => { if (!dragging) return; tx = e.clientX - sx; ty = e.clientY - sy; updateTransform(); });
+window.addEventListener("mouseup", () => { dragging = false; });
+wrap.addEventListener("wheel", e => {
+  e.preventDefault();
+  const rect = wrap.getBoundingClientRect();
+  const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+  const factor = e.deltaY < 0 ? 1.12 : 0.89;
+  const nsc = Math.min(2.2, Math.max(0.32, sc * factor));
+  tx = mx - (mx - tx) * (nsc / sc);
+  ty = my - (my - ty) * (nsc / sc);
+  sc = nsc;
+  updateTransform();
+}, { passive:false });
+
+document.getElementById("btn-fit").addEventListener("click", fitView);
+document.getElementById("btn-zin").addEventListener("click", () => { sc = Math.min(2.2, sc*1.15); updateTransform(); });
+document.getElementById("btn-zout").addEventListener("click", () => { sc = Math.max(0.32, sc*0.85); updateTransform(); });
+
+window.addEventListener("load", () => {
+  renderMathIn(document.body);
+  fitView();
+  selectNode("N01");
+});
+window.addEventListener("resize", fitView);
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Raw large media & archives
+class-video/*.mp4
+class-video/*.mkv
+class-video/*.mov
+class-video/*.zip
+*.mp4
+*.zip
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/

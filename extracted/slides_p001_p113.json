@@ -1,0 +1,680 @@
+[
+  {
+    "page": 1,
+    "title": "Basic Machine Learning",
+    "image_count": 0,
+    "text": "Basic\nMachine Learning\nFRA343\nASST.PROF. PAISIT KHANARSA, PHD\nINSTITUTE OF FIELD ROBOTICS (FIBO)\nKING MONGKUT'S UNIVERSITY OF TECHNOLOGY THONBURI (KMUTT)\n1"
+  },
+  {
+    "page": 2,
+    "title": "Outlines",
+    "image_count": 0,
+    "text": "Outlines\n• Basic Probabilities\n• Basic Data Representation in Machine Learning Process\n• Descriptive Analysis\n• Basic Data Visualization\n• Regression\n• Classification\n2"
+  },
+  {
+    "page": 3,
+    "title": "Basic Probabilities",
+    "image_count": 0,
+    "text": "Basic Probabilities\n3"
+  },
+  {
+    "page": 4,
+    "title": "Understand the relationship between sample statistics and the population",
+    "image_count": 1,
+    "text": "Understand the relationship between sample statistics and the population\n●   Population parameter: a number that describe something about the population\n●  Sample statistic: an estimate of the number computed on a sample\n4"
+  },
+  {
+    "page": 5,
+    "title": "Random Variable",
+    "image_count": 2,
+    "text": "Random Variable\nA random variable is a function from the outcome of a random event to a number.\nDomain:                                    Range:                             Random\nVariable\nSample Space: all possible                                            Numbers*     outcomes for some random event\nA fair coin can land either heads (𝐻) or\ntails (𝑇). With these possible outcomes,\nwe can define a random variable 𝑋:\n5"
+  },
+  {
+    "page": 6,
+    "title": "Random Variable",
+    "image_count": 0,
+    "text": "Random Variable\nA random variable is a function from the outcome of a random event to a number.\nDomain:                                    Range:                              Random\nVariable\nSample Space: all possible                                             Numbers*       outcomes for some random event\nImportant Notation:\n●  Random variables are typically denoted using uppercase letters (e.g., X, Y, Z)\n●  Regular variables are typically denoted using lowercase letters (e.g., x, y, z)\n6"
+  },
+  {
+    "page": 7,
+    "title": "Example: Sampling DS Students",
+    "image_count": 5,
+    "text": "Example: Sampling DS Students\nSuppose we draw a simple random sample s of size 3 from the following population:\nPopulation: all 100 students\nBlue: data science students\nDraw several random samples:\ns                         s                          s                        s\nY(s) = 1             Y(s) = 2            Y(s) = 0           Y(s) = 2\nWe can define the random variable Y as the number of data science students in our sample.\n●  Domain (input): all possible samples of size 3\n●  Range (output): {0, 1, 2, 3}                                                                                                                         7"
+  },
+  {
+    "page": 8,
+    "title": "Math with Random Variables",
+    "image_count": 0,
+    "text": "Math with Random Variables\nWe often use random variables in mathematical expressions.\nExample:\nSuppose we sample 3 students at random from lecture.\n●   Let X1 , X2 , and X3 be the midterm grade for each of the three students\n●  We can create a new random variable Y:\nY = (X1 + X2 + X3)/3\nQuestions\n●  What can we say about the distribution of Y?\n●  How does it depend on the distribution of X1 , X2 , and X3?\n● … also, what is a distribution?\n8"
+  },
+  {
+    "page": 9,
+    "title": "Distribution",
+    "image_count": 0,
+    "text": "Distribution\nFor any random variable, we need to be able to specify two things:\n●  Possible values: the set of values the random variable can take\n●   Probabilities: the chance that the random variable will take each possible value.\n○  Each probability should be a real-number between 0 and 1 (inclusive)\n○  The total probability of all possible values must be 1.\n9"
+  },
+  {
+    "page": 10,
+    "title": "Discrete Distribution",
+    "image_count": 2,
+    "text": "Discrete Distribution\nWe can often do this using aAssuming that X is discrete, i.e., has\na finite number of possible values:                 probability distribution table. In the\ncoin toss example, the probability\ndistribution table of 𝑋:\nThe probability that random\nvariable X takes on the value x .   x            P(X = x)\n0              1/2\nProbabilities must                                    1              1/2\nsum to 1.\n10"
+  },
+  {
+    "page": 11,
+    "title": "Distribution",
+    "image_count": 0,
+    "text": "Distribution\nA distribution fully defines a random variable. If you know the distribution of a random\nvariable you can:\n●  Can compute properties of the random variables and derived variables\n●  Can simulate the random variables\nnp.random.choice or df.sample or scipy.stats.<dist>.rvs(...)\nWe often don’t know the (true) distribution and instead compute an empirical distribution:\nExample: Flip a coin 3 times {H, H, T}.\n●  What is the probability the coin will land heads?\n○   Empirical estimate = ⅔\n○  True probability might be 0.5\n●  What happens if we flip the coin twice {H, H}?\n○  What is the empirical probability of heads?\n11"
+  },
+  {
+    "page": 12,
+    "title": "Probability = Area",
+    "image_count": 2,
+    "text": "Probability = Area\nDistribution of discrete                      Distribution of continuous\nbars      random variable X                     random variable Y\nor        width\nunit                                                                                                                                                                                                                                probability)                                                                                                                            Density     Density   if\n(not\nProb.\nThe area of the red bars is             The red area under the curve is\nP(7 <= X <= 9).                         P(6.8 <= Y <= 9.5).\nThe total area of the bars/under the density curve is 1.\nContinuous random variables are more complex (probability density function)\n12"
+  },
+  {
+    "page": 13,
+    "title": "Understanding Random Variables",
+    "image_count": 2,
+    "text": "Understanding Random Variables\nCompute the following probabilities for the random variable X:\n1. P(X = 4) =\n2. P(X < 6) =\n3. P(X ≤ 6) =\n4. P(X = 7) =\n5. P(X ≤ 8) =\n13"
+  },
+  {
+    "page": 14,
+    "title": "Understanding Random Variables",
+    "image_count": 2,
+    "text": "Understanding Random Variables\nCompute the following probabilities for the random variable X:\n1. P(X = 4) =  0.2\n2. P(X < 6) =  0.1 + 0.2 = 0.3\n3. P(X ≤ 6) =  0.1 + 0.2 + 0.4 = 0.7\n4. P(X = 7) = 0\n5. P(X ≤ 8) =  1\n14"
+  },
+  {
+    "page": 15,
+    "title": "Common Distributions: Bernoulli(p)",
+    "image_count": 2,
+    "text": "Common Distributions: Bernoulli(p)\nBinary random variable that takes on two values 0 or 1.\nThe Bernoulli distribution is parameterized by p the probability P(X=1).\n●  Probability Table:\nOutcome   Probability                                                        Important Notation (~):\nWe use X ~ Bernoulli(p) to denote that\nthe random variable X has a Bernoulli\n1         p                                                                distribution with parameter p.\n0          1-p\n15"
+  },
+  {
+    "page": 16,
+    "title": "Common Distributions: Bernoulli(p)",
+    "image_count": 0,
+    "text": "Common Distributions: Bernoulli(p)\nBinary random variable that takes on two values 0 or 1.\nThe Bernoulli distribution is parameterized by p the probability P(X=1).\n●  Probability Table:\nOutcome  Probability                                                        Important Notation (~):\nWe use X ~ Bernoulli(p) to denote that\nthe random variable X has a Bernoulli\n1         p                                                               distribution with parameter p.\n0          1-p\nExercise:\nSupposes X ~ Bernoulli(p) what is the probability table describing the distribution of Y:\nAnswer:  Outcome      Probability   Y = 2X - 1\n1            p\n16                                             -1             1-p"
+  },
+  {
+    "page": 17,
+    "title": "Other Common Distributions",
+    "image_count": 1,
+    "text": "Other Common Distributions\nBernoulli(p)\n●  Random Variable is 1 with probability p, and 0 with probability 1 - p.\n●  AKA the “indicator” random variable.\nBinomial(n, p)\n●  Number of 1s in 'n' independent Bernoulli(p) trials. (more on this later)\nCategorical(p1, …, pk) of values\n●  Each value has a probability pᵢ, where the sum of all probabilities equals 1.\nUniform on the unit interval [0, 1] or [a,b]\n●  Density is flat at 1 on [0, 1] and 0 elsewhere.\n●  Density of x in [a,b] is 1/(b-a)\n17"
+  },
+  {
+    "page": 18,
+    "title": "Normal Distribution: Normal(𝜇, 𝜎2)",
+    "image_count": 3,
+    "text": "Normal Distribution: Normal(𝜇, 𝜎2)\nProbability Density Function\n•  The mean (μ) determines the center of the distribution.\n•  The standard deviation (σ) determines the spread of\nthe distribution.\n18"
+  },
+  {
+    "page": 19,
+    "title": "Descriptive Properties of Random Variables",
+    "image_count": 3,
+    "text": "Descriptive Properties of Random Variables\nThere are several ways to describe a random variable:\nDistribution Table                                                                        Histogram\nTable of all               P(X = x)\nsamples s , X(s)\nDefinition (fully describes)           Random\nProperties (summarizes)                                Variable X\nThe expectation and variance\nof a random variable are\nExpectation                                                                numerical summaries of X.\nthe “average value” of X\nVariance           They are numbers and are not\nthe “spread” of X         random!\n19"
+  },
+  {
+    "page": 20,
+    "title": "Definition of Expectation",
+    "image_count": 2,
+    "text": "Definition of Expectation\nThe expectation of a random variable X is the weighted average of the possible values of\nX, where the weights are the probabilities of the values.\nTwo equivalent ways to apply the weights:\n1.  One sample at a time:\nMore common (we  1.  One possible value at a time:\nare usually given\nthe distribution, not\nall possible\nsamples)\nExpectation of random variable is a number, not a random variable!\n●    It is a generalization of the average (same units as the random variable).                     20"
+  },
+  {
+    "page": 21,
+    "title": "Example 1: Tossing a coin",
+    "image_count": 3,
+    "text": "Example 1: Tossing a coin\nA fair coin can land either heads (𝐻) or tails (𝑇), each with probability 0.5. With these\npossible outcomes, we can define a random variable 𝑋:\nThe expectation of X does\nNote, E[X] = 0.5 is not a possible value of                                                        not need to be a possible\nvalue of X.   X! It is an average.\n21"
+  },
+  {
+    "page": 22,
+    "title": "Example 2",
+    "image_count": 4,
+    "text": "Example 2\nConsider the random variable X we defined earlier.\nNote, E[X] = 5.9 is not a possible value of X!\nIt is an average.\nThe expectation of X does\nnot need to be a possible\nvalue of X.\n22"
+  },
+  {
+    "page": 23,
+    "title": "Definition of Variance",
+    "image_count": 2,
+    "text": "Definition of Variance\nVariance is the expected squared deviation from the expectation of X.\n●  The units of the variance are the square of the units of X.\n●  To get back to the right scale, use the standard deviation of X:\nVariance and SD return number, not random variables!\n●  Describes the variability of a random variable.\n●  Variance is the expected squared error between the random variable and its\nexpected value\n23"
+  },
+  {
+    "page": 24,
+    "title": "Variance: Alternate Calculation",
+    "image_count": 4,
+    "text": "Variance: Alternate Calculation\nThere’s a more convenient form of variance:\n●  Called the “computation formula” for variance\n●  Proof – You can derive by yourself\n●  Useful in Mean Squared Error calculations\n○    If X is centered (i.e. E[X] = 0), then E[X2] = Var(X)\n●  When computing variance by hand, often used instead of definition.\nHow do we calculate      ?\nis just another random variable.\nWe can calculate its expectation as\n24"
+  },
+  {
+    "page": 25,
+    "title": "Example: Expectation and Variance of a Single Die Roll",
+    "image_count": 5,
+    "text": "Example: Expectation and Variance of a Single Die Roll\nLet X be the outcome of a single die roll.\nX is a random variable.\n1. What is the expectation, E[X]?\n(definitions/properties)\n2. What is the variance, Var(X)?\n25"
+  },
+  {
+    "page": 26,
+    "title": "Example: Expectation and Variance of a Single Die Roll",
+    "image_count": 14,
+    "text": "Example: Expectation and Variance of a Single Die Roll\nLet X be the outcome of a single die roll.\nX is a random variable.\n1. What is the expectation, E[X]?\n(definitions/properties)\n2. What is the variance, Var(X)?\n= 91/6\n26"
+  },
+  {
+    "page": 27,
+    "title": "Functions of Multiple Random Variables",
+    "image_count": 5,
+    "text": "Functions of Multiple Random Variables\nA function of a random variable is also a random variable!\n(Expectation and Var are operators → turn random variables into constants)\nIf you create multiple random variables based on your sample…\n…then functions of those random variables are also random variables.\nFor instance, if                 are random variables, then so are all of these:\nMany functions of RVs that we care\nabout (counts, means) involve sums\nof RVs, so we expand on properties of\nsums of RVs.\n27"
+  },
+  {
+    "page": 28,
+    "title": "Properties of Expectation [3/3]",
+    "image_count": 4,
+    "text": "Properties of Expectation [3/3]\nRecall definitions of expectation:\nProperties:\n1. Expectation is linear.\n2. Expectation is linear in sums of RVs,\nfor any relationship between X and Y.\n3. If g is a non-linear function, then in general                                        .\n28"
+  },
+  {
+    "page": 29,
+    "title": "Practice: Derive the alternative variance definition:",
+    "image_count": 4,
+    "text": "Practice: Derive the alternative variance definition:\nOriginal Definition:                            Computational Definition:\nProperty 1:                           Property 2:\nUseful Properties:\n29"
+  },
+  {
+    "page": 30,
+    "title": "Practice: Derive the alternative variance definition:",
+    "image_count": 0,
+    "text": "Practice: Derive the alternative variance definition:\n30"
+  },
+  {
+    "page": 31,
+    "title": "Properties of Variance [1/2]",
+    "image_count": 3,
+    "text": "Properties of Variance [1/2]\nRecall definition of variance:\nProperties:\n1. Variance is non-linear:\nShifting doesn’t change variance, scaling does\n32"
+  },
+  {
+    "page": 32,
+    "title": "Properties of Variance [2/2]",
+    "image_count": 4,
+    "text": "Properties of Variance [2/2]\nRecall definition of variance:\nProperties:\n1. Variance is non-linear:\nShifting doesn’t change variance, scaling does\n2. Variance of sums of RVs is affected by the (in)dependence of the RVs:\nCovariance of X and Y (next slide).\nIf X, Y independent,\nthen Cov(X, Y) = 0.                33"
+  },
+  {
+    "page": 33,
+    "title": "Covariance and Correlation: The Basics",
+    "image_count": 4,
+    "text": "Covariance and Correlation: The Basics\nCovariance is the expected product of deviations from expectation.\n●  A generalization of variance. Note                                                                       .\n●   Interpret by defining correlation (yes, that correlation!):\nX in standard units\nCorrelation (and therefore covariance) measures a linear relationship between X and Y.\n●    If X and Y are correlated, then knowing X tells you something about Y.\n●  “X and Y are uncorrelated” is the same as “Correlation and covariance equal to 0”          34"
+  },
+  {
+    "page": 34,
+    "title": "Equal vs. Identically Distributed vs. i.i.d.",
+    "image_count": 2,
+    "text": "Equal vs. Identically Distributed vs. i.i.d.\nSuppose that we have two random variables X and Y.\nX and Y are equal if:\n●   X(s) = Y(s) for every sample s.\n●  We write X = Y.\nX and Y are identically distributed if:\n●  The distribution of X is the same as the distribution of Y\n●  We say “X and Y are equal in distribution.”\n●    If X = Y, then X and Y are identically distributed;\nbut the converse is not true (ex: Y = 7-X, X is a die)\nX and Y are independent and identically distributed (i.i.d.) if:\n●  X and Y are identically distributed, and\n●  Knowing the outcome of X does not influence your belief\nof the outcome of Y, and vice versa (“X and Y are independent.”)\ni.i.d. RVs              35"
+  },
+  {
+    "page": 35,
+    "title": "From Populations to Samples",
+    "image_count": 0,
+    "text": "From Populations to Samples\nIn practice, we often collect samples.\n●  We don’t know the distribution of our population.\n●  We’d like to use the distribution of your sample to estimate/infer properties of the\npopulation.\nThe big assumption we make in modeling/inference:\nSample uniformly at            Population\nrandom with          (Sampling Frame)\nreplacement\nSample\nsize n\n36"
+  },
+  {
+    "page": 36,
+    "title": "The Sample is a Set of i.i.d. Random Variables",
+    "image_count": 3,
+    "text": "The Sample is a Set of i.i.d. Random Variables\nPopulation         Sample uniformly\n(Sampling Frame)          at random with\nreplacement                                                 Sample\nsize n\nor\nEach observation in our\ndf.sample(n,                    sample is a Random\nreplace=True)                                                                        Variable drawn i.i.d. from\n[documentation]                                                                         our population distribution.\nPopulation                                                    Sample                                                                          X1 , X2 , …, Xn\n(really large N)                                                                   (n << N)\n37              …   …"
+  },
+  {
+    "page": 37,
+    "title": "The Sample is a Set of i.i.d. Random Variables",
+    "image_count": 3,
+    "text": "The Sample is a Set of i.i.d. Random Variables\nPopulation        Sample uniformly\n(Sampling Frame)         at random with\nreplacement       Sample\nsize n\nSample Mean\nor                                           A random variable!\nDepends on our                                 df.sample(n,\nrandomly drawn sample!!                                replace=True)\n[documentation]E[X]= 5.9                                                            np.mean(...) = 5.71\nPopulation Mean\nA number,\ni.e., fixed value\nSample                                                                           X1 , X2 , …, Xn\n38               …   …"
+  },
+  {
+    "page": 38,
+    "title": "Sample Mean",
+    "image_count": 7,
+    "text": "Sample Mean\nConsider an i.i.d. sample X1 , X2 , …, Xn drawn from a population with mean 𝜇 and SD 𝜎.\nDefine the sample mean:\nVariance/Standard Deviation: Expectation:\nIID → Cov(Xi, Xj) = 0\nCommonly referred to\nas “Standard Error”\nDistribution?                                                                                                     39                         is normally distributed by the Central Limit Theorem."
+  },
+  {
+    "page": 39,
+    "title": "Standard Error (SE)",
+    "image_count": 1,
+    "text": "Standard Error (SE)\n●  The standard error is the estimated standard deviation of an estimate.\n○   e.g., The standard error of the estimated mean.\n●     It can give us a sense of our uncertainty about the quantity of interest.\n●     If you increase the sample size by a factor, the SE decreases by the square root of the factor.\n●  SD vs. SE:\n○  SD: Describes the variability within a single sample or population.\n○  SE: Indicates the precision of an estimated parameter based on sample data.\n40"
+  },
+  {
+    "page": 40,
+    "title": "Central Limit Theorem",
+    "image_count": 3,
+    "text": "Central Limit Theorem\nLet          be independent and identically distributed (i.i.d.) random variables. Then, for n large, their\n(sample) mean\nis approximately normally distributed.\nn = 800\nn = 200\n41"
+  },
+  {
+    "page": 41,
+    "title": "Central Limit Theorem",
+    "image_count": 3,
+    "text": "Central Limit Theorem\n𝜇\nNo matter what population you are drawing from:\nIf an i.i.d. sample of size n is large,\nthe probability distribution of the sample mean\nis roughly normal with mean 𝜇 and SD,              .\nHow large does n have to be for the normal approximation to be good?\n●    If population is roughly symmetric and unimodal/uniform, could need as\nfew as n = 30.\nIf population is very skewed, you will need bigger n.\n42"
+  },
+  {
+    "page": 42,
+    "title": "Basic Data Representation in Machine Learning Process",
+    "image_count": 0,
+    "text": "Basic Data Representation\nin Machine Learning\nProcess\n43"
+  },
+  {
+    "page": 43,
+    "title": "Data Matrix",
+    "image_count": 0,
+    "text": "Data Matrix\nData Representation\nExample: Cosmic Dataset\nname             id       align      eye          hair    gender    alive   appearances first_appear  publisher\n𝑋1              𝑋2        𝑋3         𝑋4           𝑋5        𝑋6        𝑋7           𝑋8            𝑋9            𝑋10\nSpider-Man (Peter  Secret    Good   Hazel Eyes  Brown Hair Male   Living     4043       Aug-62     marvel\n𝐱1       Parker)                                                                Characters\nCaptain America    Public    Good   Blue Eyes   White Hair Male   Living     3360       Mar-41     marvel\n𝐱2      (Steven Rogers)                                                        Characters\n…        …     …     …       …     …     …      …       …      …\nNatalia Romanova   Public    Good   Green Eyes  Red Hair   Female Living     1050        Apr-64      marvel\n𝐱𝑛\n(Earth-616)                                                            Characters\n44"
+  },
+  {
+    "page": 44,
+    "title": "Data Matrix",
+    "image_count": 0,
+    "text": "Data Matrix\nData Representation\nAttributes, Variable, Features, Field,…\n𝑋1    𝑋2         𝑋𝑑\n𝑥11   𝑥12 ⋯  𝑥1𝑑   𝐱1\nEntities, Instances,                      𝑥21   𝑥22 ⋯  𝑥2𝑑   𝐱2\nDataset 𝐷=                                     Examples, Records,                                 ⋮       ⋮   ⋱      ⋮\nPoints, Feature-vectors, ….\n𝑥𝑛1   𝑥𝑛2 ⋯  𝑥𝑛𝑑   𝐱𝑛\n𝐱𝑖denotes the ith row which is a d-tuple given as\n𝐱𝑖= (𝑥𝑖1, 𝑥𝑖2, … , 𝑥𝑖𝑑)\n𝑋𝑗denotes the jth column which is a n-tuple given as\n𝑋𝑗= (𝑥1𝑗𝑗,𝑥2𝑗𝑗, … , 𝑥𝑛𝑗𝑗)\n45"
+  },
+  {
+    "page": 45,
+    "title": "Types of Data",
+    "image_count": 1,
+    "text": "Types of Data\nData Representation\nQuantitative Data                                      Qualitative Data\n•  This data can be described using numbers.                     •  This data cannot be described using\n•  Basic mathematical procedures are possible                numbers and basic mathematics.\non the set.                                                          •  This data is generally described using\nnatural categories and language.\n46"
+  },
+  {
+    "page": 46,
+    "title": "Attributes",
+    "image_count": 17,
+    "text": "Attributes\nData Representation\nNumeric Attributes - Quantitative                      Categorical Attributes\n•  One that has a real-valued or integer-valued                    •  One that has a set-valued domain\ndomain.                                           composed of a set of symbols.\n•  Such as age, height, grade, frequency, etc.                      •  Such as Gender = {M,F},\nEducation = {High School, BS, MS, PhD},\netc.\nContinuousDiscrete\n•  Take on a finite or countably infinite set       •  Take on any real value\n•  Such as integer, grade, number of object, etc. •  Such as height, weight, size, etc.\n3147"
+  },
+  {
+    "page": 47,
+    "title": "Attributes",
+    "image_count": 16,
+    "text": "Attributes\nData Representation\nNominal\n•  Attribute values in the domain are unordered.\n•  Can only equality (=) compare.\n•  Such as gender, type of hair, etc.\nCategorical Attributes                       Ordinal\n•  Attribute values are ordered.\n•  Can both equality (=) and inequality (<, >) compare.\n•  Such as education, feel (unhappy, OK, happy), etc.\n48"
+  },
+  {
+    "page": 48,
+    "title": "Attributes",
+    "image_count": 1,
+    "text": "Attributes\nData Representation\nRatio-scaled\n•  Can compute both differences and ratio between values,\n•  For example, age.\n•   If Jone is 20 years old and Jim is 10 years old.\n• We can say that Jone older than Jim with 10 years.\n• We can say that Jone is twice as old as Jim.\nInterval-scaledNumeric Attributes\n•  Can compute only differences (addition or subtraction)\n•  For example, temperature measured in ˚C or ˚F.\n•   If it is 20 ˚C on one day and 10 ˚C on previous\nday\n• We can talk about a temperature drop of 10˚C.\n• We cannot say that it is twice as cold as the previous day.\n49"
+  },
+  {
+    "page": 49,
+    "title": "Attributes",
+    "image_count": 0,
+    "text": "Attributes\nData Representation\nSummary of data types and scale measures\nProvides               Nominal          Ordinal        Interval-scaled     Ratio-scaled\nThe order of values is known                                    /                   /                   /\n“Count,” aka “Frequency of                  /                   /                   /                   /\nDistribution”\nMode                                        /                   /                   /                   /\nMedian                                                          /                   /                   /\nMean                                                                                /                   /\nCan quantify the difference                                                          /                   /\nbetween each values\nCan add or subtract values                                                           /                   /\nCan multiple and divide values                                                                           /\nHas “true zero”                                                                                           /\nhttps://www.mymarketresearchmethods.com/types-of-data-nominal-ordinal-interval-ratio/\n50"
+  },
+  {
+    "page": 50,
+    "title": "Encoding of Categorical Data",
+    "image_count": 0,
+    "text": "Encoding of Categorical Data\nPreparing Data\n• Most of Machine learning algorithms can not handle categorical variables.\n→We convert them to numerical values.\nNominal variable\nOne Hot Encoding\n• Map each category to a vector that contains 1 and 0\n•  1 - presence of the feature\nGender                        isMale    isFemale  isOther      •  0 - absence of the feature\nMale                           1        0        0\nFemale                         0        1        0\nOther                          0        0        1\n51"
+  },
+  {
+    "page": 51,
+    "title": "Encoding of Categorical Data",
+    "image_count": 2,
+    "text": "Encoding of Categorical Data\nPreparing Data\nOrdinal\nOrdinal Encoding\n• The encoding of variables retains the ordinal nature of the variable\n• Each category is assigned a value from 1 through the number of possible values by considering\nthe order of values.\nTemperature                      Temperature\n1                        Cold\n2                  Warm\n3                      Hot\n4                        Very Hot\n52"
+  },
+  {
+    "page": 52,
+    "title": "Encoding of Categorical Data",
+    "image_count": 0,
+    "text": "Encoding of Categorical Data\nPreparing Data\nPractice\nHow can we encode the following categorical data?\nAlign                            Hair\nBad                              Black\nNeutral                        Bronze\nGood                       Brown\nGold\nGray\n53"
+  },
+  {
+    "page": 53,
+    "title": "Normalization and Standardization",
+    "image_count": 2,
+    "text": "Normalization and Standardization\nPreparing Data\nNormalization\nScale a variable to have a values between 0 and 1\n𝑥−𝑥𝑚𝑖𝑛\n𝑥𝑛𝑜𝑟𝑚𝑎𝑙𝑖𝑧𝑒𝑑=Min-Max Normalization:                             𝑥𝑚𝑎𝑥− 𝑥𝑚𝑖𝑛\nData distribution before normalized         Data distribution after normalized\n3854"
+  },
+  {
+    "page": 54,
+    "title": "Normalization and Standardization",
+    "image_count": 4,
+    "text": "Normalization and Standardization\nPreparing Data\nStandardization\nTransforms data to have a mean of zero and a standard deviation of 1.\nZ-score Standardization\n𝑥−𝑥̅\n𝑥𝑠𝑡𝑎𝑛𝑑𝑎𝑟𝑑𝑖𝑧𝑒𝑑=\n𝑆. 𝐷.\nData distribution before standardized       Data distribution after standardized\n55"
+  },
+  {
+    "page": 55,
+    "title": "Data Quality",
+    "image_count": 1,
+    "text": "Data Quality\nPreparing Data\nData should be:\n•  Accurate and Precise\n•  Complete – Does not have \"unknown\" or \"missing\" values\n•  Consistency – Two data items in the data set contradict each other\n•  Valid – Conform to defined business rules or constraints\n•  Uniform – Using the same units of measure in all systems\n•  Unique – Does not contain duplicates\nSource:\nhttp://itsadeliverything.com/wordpress/images//accuracy-\nvs-precision.jpg\n56"
+  },
+  {
+    "page": 56,
+    "title": "Data Cleaning",
+    "image_count": 4,
+    "text": "Data Cleaning\nPreparing Data\nData Cleaning is the process of detecting and correcting/removing corrupt or inaccurate\nrecords from a record set\nDetect                      Correct\nIdentifying incomplete,          Replacing, modifying, or\nData                                                                     Cleaned Data                          incorrect, inaccurate or          deleting the dirty or\nirrelevant parts of the data      coarse data\n57"
+  },
+  {
+    "page": 57,
+    "title": "Inconsistent Datatypes",
+    "image_count": 0,
+    "text": "Inconsistent Datatypes\nPreparing Data >> Data Cleaning\nWe expect that:\nValues in a particular attribute must be of a particular datatype, e.g., Boolean, numeric (integer or\nreal), date, etc.\n1 – Living Characters\nValues in align and alive are inconsistent datatype                                                                        0 – Deceased Characters\nname             id       align      eye          hair    gender    alive   appearances first_appear  publisher\n𝑋1              𝑋2        𝑋3         𝑋4           𝑋5        𝑋6        𝑋7           𝑋8            𝑋9            𝑋10\nSpider-Man (Peter  Secret    Good   Hazel Eyes  Brown Hair Male      1    4043       Aug-62      marvel\n𝐱1\nParker)\nCaptain America    Public    Good   Blue Eyes   White Hair Male   Living     3360       Mar-41     marvel\n𝐱2    (Steven Rogers)                                                        Characters\n…        …     …     …       …     …     …      …       …      …\nNatalia Romanova   Public       1   Green Eyes  Red Hair   Female Living     1050        Apr-64      marvel\n𝐱𝑛\n(Earth-616)                                                             Characters\n1 – Good\n0 – Bad\n58"
+  },
+  {
+    "page": 58,
+    "title": "Inconsistent Datatypes",
+    "image_count": 0,
+    "text": "Inconsistent Datatypes\nPreparing Data >> Data Cleaning\nHow to address the Inconsistent datatypes\n•  Choose an appropriate datatype\n•  Transform values in another datatype into the selected datatype\n1 – Living Characters\nValues in align and alive are inconsistent datatype                                                                        0 – Deceased Characters\nname             id       align      eye          hair    gender    alive   appearances first_appear  publisher\n𝑋1              𝑋2        𝑋3         𝑋4           𝑋5        𝑋6        𝑋7           𝑋8            𝑋9            𝑋10\nSpider-Man (Peter  Secret   Good   Hazel Eyes  Brown Hair Male   Living1    4043       Aug-62      marvel\n𝐱1     Parker)                                                               Characters\nCaptain America    Public    Good   Blue Eyes   White Hair Male   Living     3360       Mar-41     marvel\n𝐱2    (Steven Rogers)                                                        Characters\n…        …     …      …       …     …     …      …       …      …\nNatalia Romanova   Public       1   Green Eyes  Red Hair   Female Living     1050        Apr-64      marvel                        Good𝐱𝑛\n(Earth-616)                                                             Characters\n1 – Good\n0 – Bad\n59"
+  },
+  {
+    "page": 59,
+    "title": "Missing Value",
+    "image_count": 0,
+    "text": "IQ     Job performance\n𝑋1              𝑋2Missing Value\nPreparing Data >> Data Cleaning                    𝐱1   78        NA\n𝐱2   84        NA\nWe expect that:                                      𝐱3   84        NA\nAll required measures are known.                                                           𝐱4   85        NA\n𝐱5   99           7\nJob performances of 𝐱1,𝐱2,𝐱3\n𝐱6   105          10\nand 𝐱4are unknow.\n𝐱7   105          11They are missing value.\n𝐱8   106          15\n𝐱9   108          10\n𝐱10  112          10\n𝐱11  113          12\n𝐱12  115          14\n𝐱13  118          16\n𝐱14  134          12                                                    60"
+  },
+  {
+    "page": 60,
+    "title": "Missing Value",
+    "image_count": 0,
+    "text": "Missing Value\nPreparing Data >> Data Cleaning\nHow to deal with the missing value\nSingle Imputation: Generate a single replacement value for each missing data point.\n•  Arithmetic Mean Imputation\n•  replaces missing values with mean of available values\n•  Regression Imputation\n•  replaces missing values with predicted scores from a regression equation\n•  Hot-deck Imputation\n•  A collection of techniques that impute the missing values with scores from “similar”\ndatapoints, such as nearest neighbor hot-deck and last observation carried forward.\n•  and etc.\n61"
+  },
+  {
+    "page": 61,
+    "title": "Missing Value",
+    "image_count": 1,
+    "text": "IQ       Job performance\n𝑋1                𝑋2Missing Value\nPreparing Data >> Data Cleaning                         𝐱1     78          11.70NA\n𝐱2     84          11.70NA\nExample of Arithmetic Mean Imputation                                                                  𝐱3     84          11.70NA\n1.  Compute the arithmetic mean of X2 from                                                                  𝐱4     85          11.70NA\navailable values\n𝐱5     99            7\n2.  Replace the missing values of X2 by the\n𝐱6    105            10\narithmetic mean\n𝐱7    105            11\n𝐱8    106            15\n𝐱9    108            10\nMean = 11.70\n𝐱10    112            10\n𝐱11    113            12\n𝐱12    115            14\n𝐱13    118            16\n𝐱14    134            12\n62"
+  },
+  {
+    "page": 62,
+    "title": "Missing Value",
+    "image_count": 0,
+    "text": "IQ       Job performance\n𝑋1                𝑋2Missing Value\nPreparing Data >> Data Cleaning         𝐱1     78          7.529NA       𝐽𝑃= 0.123 78 + −2.065 = 7.529\n𝐱2     84          8.267NA       𝐽𝑃= 0.123 84 + −2.065 = 8.267\nExample of Regression\n𝐱3     84          8.267NA       𝐽𝑃= 0.123 84 + −2.065 = 8.267Imputation\n𝐱4     85          8.390NA       𝐽𝑃= 0.123 85 + −2.065 = 8.390\n1.  Estimate a set of                                                   𝐱5     99            7\nregression equations                                                   𝐱6    105            10\n2.  Generate predicted values                                                   𝐱7    105            11\nfor the incomplete\n𝐱8    106            15\nvariables\n𝐱9    108            10\n3.    Fill in the missing values                              𝐽𝑃= 𝛽1 𝐼𝐼𝐼+ 𝛽0\n𝐱10    112            10\n𝐱11    113            12\nincomplete variables    complete varia\n𝐱12    115            14\n= 0.123(𝐼𝐼𝐼) + (−2.065)\n𝐱13    118            16\n𝐱14    134            12"
+  },
+  {
+    "page": 63,
+    "title": "Duplicate Data",
+    "image_count": 0,
+    "text": "Duplicate Data\nPreparing Data >> Data Cleaning\nWe expect that:\nA data should appear on the dataset one time\nname             id       align      eye          hair    gender    alive   appearances first_appear  publisher\n𝑋1              𝑋2        𝑋3         𝑋4           𝑋5        𝑋6        𝑋7           𝑋8            𝑋9            𝑋10\nSpider-Man (Peter  Secret    Good   Hazel Eyes  Brown Hair Male   Living     4043       Aug-62      marvel\n𝐱1      Parker)                                                                Characters\nCaptain America    Public    Good   Blue Eyes   White Hair Male   Living     3360       Mar-41     marvel\n𝐱2     (Steven Rogers)                                                        Characters\nSpider-Man (Peter  Secret    Good   Hazel Eyes   Black Hair  Male   Living    NA         Aug-62      marvel\n𝐱3      Parker)                                                               Characters\n…        …     …     …       …     …     …      …       …      …\nNatalia Romanova   Public    Good   Green Eyes  Red Hair   Female Living     1050        Apr-64      marvel\n𝐱100      (Earth-616)                                                             Characters\nWe have two recodes of Spider-Man. So, the two recodes are duplicate data\nMoreover, one contradicts each other\n64"
+  },
+  {
+    "page": 64,
+    "title": "Duplicate Data",
+    "image_count": 0,
+    "text": "Duplicate Data\nPreparing Data >> Data Cleaning\nHow to deal with the duplicate data\n1.  Select one recode that is up-to-date and accurate\n2. Remove the others\nname             id       align      eye          hair    gender    alive   appearances first_appear  publisher\n𝑋1              𝑋2        𝑋3         𝑋4           𝑋5        𝑋6        𝑋7           𝑋8            𝑋9            𝑋10\nSpider-Man (Peter  Secret    Good   Hazel Eyes  Brown Hair Male   Living     4043       Aug-62      marvel\n𝐱1      Parker)                                                                Characters\nCaptain America    Public    Good   Blue Eyes   White Hair Male   Living     3360       Mar-41     marvel\n𝐱2     (Steven Rogers)                                                        Characters\nSpider-Man (Peter  Secret    Good   Hazel Eyes   Black Hair  Male   Living    NA         Aug-62      marvel 𝐱𝐱\n3   Parker)                                                               Characters\n…        …     …     …       …     …     …      …       …      …\nNatalia Romanova   Public    Good   Green Eyes  Red Hair   Female Living     1050        Apr-64      marvel\n𝐱100      (Earth-616)                                                             Characters\nWe have two recodes of Spider-Man. So, the two recodes are duplicate data\n65"
+  },
+  {
+    "page": 65,
+    "title": "Descriptive Analysis",
+    "image_count": 0,
+    "text": "Descriptive Analysis\n66"
+  },
+  {
+    "page": 66,
+    "title": "Mean, Median and Mode",
+    "image_count": 2,
+    "text": "Mean, Median and Mode\nDescriptive Statistics\n𝑋1  𝑋2 …   𝑋10\n𝐱1\n…\n𝐱𝑛                                                  A distribution in statistics is a\nfunction that shows:\nValues                                                   •  thevariablepossible(x-axis)values for a\nof                                                   • how often they occur (y-\naxis).\nFrequency\nWe can slice a feature/variable and\ndescribe it as a data distribution.\nValues\n67"
+  },
+  {
+    "page": 67,
+    "title": "Mean, Median and Mode",
+    "image_count": 1,
+    "text": "Mean, Median and Mode\nDescriptive Statistics\nMean\n•  A measure of a central or typical value for a probability distribution.\n•  The sum of all measurements divided by the number of observations in the data set.\nExample:\nJob performance: 7, 10, 11, 15, 10, 10, 12, 14, 16, 12\nMean of job performance:\n7+10+11+15+10+10+12+14+16+12   117\n𝑥̅ =                 =  = 11.7\n10                   10\n68"
+  },
+  {
+    "page": 68,
+    "title": "Mean, Median and Mode",
+    "image_count": 2,
+    "text": "Mean, Median and Mode\nDescriptive Statistics\nMedian\n•  Reflect the central tendency of the sample in such a way that it is uninfluenced by extreme values or\noutliners.\n•  The middle value that separates the higher half from the lower half of the data set.\n•  To compute the middle value, we need to arrange all the numbers from smallest to greatest.\n•  Then,\nExample:\nJob performance: 7, 10, 11, 15, 10, 10, 12, 14, 16, 12\nMedian of job performance:                                                   11.5\n7      10     10     10     11     12     12     14     15     16\n𝑥5       𝑥6                                                                                                                                    69"
+  },
+  {
+    "page": 69,
+    "title": "Mean, Median and Mode",
+    "image_count": 3,
+    "text": "Mean, Median and Mode\nDescriptive Statistics\nMode\n•  The most frequent value in the data set.\nExample:\nJob performance: 7, 10, 11, 15, 10, 10, 12, 14, 16, 12\nMode of job performance:\n7      10     11     12     14     15     16\nMode\n70"
+  },
+  {
+    "page": 70,
+    "title": "Mean, Median and Mode",
+    "image_count": 1,
+    "text": "Mean, Median and Mode\nDescriptive Statistics\nGeometric visualization of the mode, median and mean of an arbitrary probability density function\nSource: https://codeburst.io/2-important-statistics-terms-you-need-to-know-in-\ndata-science-skewness-and-kurtosis-388fef94eeaa\n71"
+  },
+  {
+    "page": 71,
+    "title": "Mean, Median and Mode",
+    "image_count": 0,
+    "text": "Mean, Median and Mode\nDescriptive Statistics\nRecall:\nProvides                     Categorical Attribute               Numerical Attribute\nNominal          Ordinal        Interval-scaled     Ratio-scaled\nMode                         /                   /                   /                   /\nMedian                                            /                   /                   /\nMean                                                                  /                   /\n72"
+  },
+  {
+    "page": 72,
+    "title": "Variance and Standard Deviation",
+    "image_count": 23,
+    "text": "Variance and Standard Deviation\nDescriptive Statistics\nStandard Deviation (SD, s)\n•  A measure that is used to quantify the amount of variation or dispersion of a set of data values.\n•  A low standard deviation indicates that the data points tend to be close to the mean.\n•  A high standard deviation indicates that the data points are spread out over a wider range of values.\nSource:\nhttps://en.wikipedia.org/wiki/Standard_deviation#/\nmedia/File:Comparison_standard_deviations.svg\n73"
+  },
+  {
+    "page": 73,
+    "title": "Variance and Standard Deviation",
+    "image_count": 1,
+    "text": "Variance and Standard Deviation\nDescriptive Statistics\nStandard Deviation (SD, s)\nThe formula for the sample standard deviation is\n0.4\n0.3                                   Dark blue is one standard deviation on either side of the mean.\n0.2                       34.1%  34.1%\n0.1\n2.1%                             2.1%            Source:\n0.1%                                         0.1%                    13.6%               13.6%                                                                       https://en.wikipedia.org/wiki/Standard_deviation#/media/\n0.0                                                                       File:Standard_deviation_diagram.svg\n−3σ    −2σ    −1σ     0     1σ     2σ     3σ\nSD                                                                                      74"
+  },
+  {
+    "page": 74,
+    "title": "Variance and Standard Deviation",
+    "image_count": 1,
+    "text": "Variance and Standard Deviation\nDescriptive Statistics\nVariance (𝝈)\n• How far a set of numbers are spread out from their average value.\n•   It is the square of the standard deviation\n0.4\n0.3\n0.2                       34.1%  34.1%\n0.1\n2.1%                             2.1%\n0.1%                                         0.1%                    13.6%               13.6%                                                                     Source:\n0.0                                                                      https://en.wikipedia.org/wiki/Standard_deviation#/media/\n−3σ    −2σ    −1σ     0     1σ     2σ     3σ                                                                      File:Standard_deviation_diagram.svg\nVariance                                                                                      75"
+  },
+  {
+    "page": 75,
+    "title": "Variance and Standard Deviation",
+    "image_count": 2,
+    "text": "Variance and Standard Deviation\nDescriptive Statistics                                                                                    𝟐                                                              Job performance 𝑥𝑖    𝑥𝑖−𝑥̅       𝑥𝑖−𝑥̅\n7Example                                                                                          -4.7         22.09\n10                                                                                                    -1.7          2.89\n•  Job performance; X={7, 10, 11, 15, 10, 10, 12, 14, 16, 12}         11                                                                                                    -0.7          0.49\n•  Mean of job performance 𝑥̅ : 11.7                                                                15                                                                                              3.3          10.89\n10                                                                                                    -1.7          2.89\n1\n•  Standard Deviation; 𝑠=     ∑𝑛                                                                10                                                                                                    -1.7          2.89                                      𝑖=1 𝑖𝑥−𝑥̅ 2 = 2.71                            𝑛−1\n12                                                                                              0.3           0.09\n•  Variance; var(𝑋𝑋) = 𝑆𝐷2 = 2.712 = 7.34                      14                                                                                              2.3           5.29\n16                                                                                              4.3          18.49\n12                                                                                              0.3           0.09\n66.1\n2.71\n76"
+  },
+  {
+    "page": 76,
+    "title": "Skewness and Kurtosis",
+    "image_count": 1,
+    "text": "Skewness and Kurtosis\nDescriptive Statistics\nSkewness\n• Skewness is usually described as a measure of a dataset’s symmetry – or lack of symmetry.\n• The normal distribution has a skewness of 0.\nSource: https://codeburst.io/2-important-statistics-terms-you-need-to-know-in-data-science-\nskewness-and-kurtosis-388fef94eeaa\n77"
+  },
+  {
+    "page": 77,
+    "title": "Skewness and Kurtosis",
+    "image_count": 1,
+    "text": "Skewness and Kurtosis\nDescriptive Statistics\nKurtosis\n• Measures the tail-heaviness of the distribution.\n• The excess kurtosis for a standard normal distribution is 0.\nSource: https://www.statext.com/android/kurtosis.html\n78"
+  },
+  {
+    "page": 78,
+    "title": "Covariance Matrix",
+    "image_count": 2,
+    "text": "Covariance Matrix\nDescriptive Statistics\n𝑋1  𝑋2 …   𝑋10\n𝐱1\nThe joint variability of two random variables   …\ncan be described by covariance\n𝐱𝑛\n𝑋10\nWe can slice any variables/features                𝑋2\nand display them as a scatter plot\n79"
+  },
+  {
+    "page": 79,
+    "title": "Covariance Matrix",
+    "image_count": 1,
+    "text": "Covariance Matrix\nDescriptive Statistics\nCovariance\n• How much two random variables vary together.\n•  The covariance of random variables X and 𝑌, denoted by cov X, 𝑌  can be computed by:\n•  The value of covariance lies between −∞and +∞.\n80"
+  },
+  {
+    "page": 80,
+    "title": "Covariance Matrix",
+    "image_count": 7,
+    "text": "Covariance Matrix\nDescriptive Statistics\nExample\nIQ     Job performance                                                    18\nX          Y                                                                                      16\n𝐱1     99           7                -12.5         -4.7           58.75                                                                                      14\n𝐱2     105          10                -6.5          -1.7           11.05                                                                                      12                                                                                                                                                                                                                                                                                                                                                                                                                                                                        performance\n𝐱3     105          11                -6.5          -0.7            4.55                                                                                                                            Job 10\n𝐱4     106          15                -5.5          3.3           -18.15\n8\n𝐱5     108          10                -3.5          -1.7            5.95               100     110     120     130     140\n𝐱6     112          10                0.5          -1.7            -0.85                                   IQ\n𝐱7     113          12                1.5          0.3            0.45\n𝐱8     115          14                3.5          2.3            8.05                                𝑛                                                                               1\ncov X, 𝑌=          𝑥𝑖−𝑥̅ 𝑦𝑖− 𝑦\n𝐱9     118          16                6.5          4.3           27.95             𝑛−1\n𝑖=1\n𝐱10    134          12              22.5          0.3            6.75                                                                                104.5\nMean   111.5          11.7                 SUM                     cov X, 𝑌=    = 11.61                                                                    104.5                                                                       9\nWhat dose it men?\n81"
+  },
+  {
+    "page": 81,
+    "title": "Covariance Matrix",
+    "image_count": 1,
+    "text": "Covariance Matrix\nDescriptive Statistics\nCovariance\nSource:\nhttps://acadgild.com/\nblog/covariance-and-\ncorrelation\nA positive covariance     A negative covariance  A zero covariance\nmeans both variables      means the variables    means there is no\ntend to move upward or      will move away from     relationship.\ndownward in value at the   each other.                                                                                                                                   82\nsame time."
+  },
+  {
+    "page": 82,
+    "title": "Covariance Matrix",
+    "image_count": 0,
+    "text": "Covariance Matrix\nDescriptive Statistics\nCorrelation\n•  Unit measure of change between two variables change with respect to each other.\n•  A normalized form of covariance.\ncov X, 𝑌\ncorr X, 𝑌=\n𝑠𝑋𝑠Y\n•  The value of correlation lies between −1 and +1.\n•   If the correlation coefficient is one, it means that if one variable moves a given amount, the second\nmoves proportionally in the same direction.\n•   If correlation coefficient is zero, no relationship exists between the variables.\n•   If correlation coefficient is –1, it means that one variable increases, the other variable decreases\nproportionally.\n83"
+  },
+  {
+    "page": 83,
+    "title": "Covariance Matrix",
+    "image_count": 1,
+    "text": "Covariance Matrix\nDescriptive Statistics\nPerfect          High         Low                    Low          High           Perfect\nPositive          Positive         Positive        No          Negative       Negative       Negative\nCorrelation      Correlation     Correlation    Correlation     Correlation    Correlation     Correlation\n1          0.9        0.5       0          -0.5       -0.9         -1\nThe value of covariance lies between −1 and +1.\n•   If the correlation coefficient is one, it means that if one variable moves a given amount, the second\nmoves proportionally in the same direction.\n•   If correlation coefficient is zero, no relationship exists between the variables.\n•   If correlation coefficient is –1, it means that one variable increases, the other variable decreases\nproportionally.\n84"
+  },
+  {
+    "page": 84,
+    "title": "Covariance Matrix",
+    "image_count": 5,
+    "text": "Covariance Matrix\nDescriptive Statistics\nExample\nIQ     Job performance\nX          Y\n𝐱1     99           7\n𝐱2     105          10           cov X, 𝑌= 11.61\n𝐱3     105          11                                                           11.61      11.61                                            cov X, 𝑌\n=       =     = 0.44                                    corr X, 𝑌=    𝐱4     106          15                                𝑠𝑠𝑋F     9.70 × 2.71   26.287\n𝐱5     108          10\n18\n𝐱6     112          10\n16\n𝐱7     113          12\n14\n𝐱8     115          14\n12    𝐱9     118          16                                                                                                                              performance\nJob 10   𝐱10    134          12\nMean   111.5          11.7                         8\n100     110     120     130     140\nSD     9.70           2.71\nIQ\n85"
+  },
+  {
+    "page": 85,
+    "title": "Covariance Matrix",
+    "image_count": 0,
+    "text": "Covariance Matrix\nDescriptive Statistics\nCovariance Matrix\n•  A matrix whose element in the i, j position is the covariance between the i-th and j-th\nfeatures.\nX1               X2                    X10\nX1  X2 …   X10\nX1   cov X1, X1    cov X1, X2  ⋯  cov X1, X10\n𝐱1                                                     X2   cov X2, X1    cov X2, X2  ⋯  cov X2, X10\n𝐶=\n…                                                                ⋮                   ⋮      ⋱            ⋮\nX10  cov X10, X1   cov X10, X2  ⋯  cov X10, X10        𝐱𝑛\nData Matrix                                      Covariance Matrix\n86"
+  },
+  {
+    "page": 86,
+    "title": "Correlation Heatmap",
+    "image_count": 2,
+    "text": "There are different correlation\ncoefficients. We used Pearson‘s\ncoefficient, which measures linear\ncorrelations.Correlation Heatmap\nCorrelation\nbetween reasons\nfor accidents                                                                                                               Colors show\nstrength of\ncorrelation\nCorrelation\nbetween premiums\nand losses\n87"
+  },
+  {
+    "page": 87,
+    "title": "ANOVA (Analysis of Variance)",
+    "image_count": 0,
+    "text": "ANOVA (Analysis of Variance)\n• ANOVA is used to test whether there are significant differences between the means of\nmultiple groups by comparing the variance between groups with the variance within groups.\n• Hypotheses:\n• H₀ (Null Hypothesis): The means of all groups are equal.\n• H₁ (Alternative Hypothesis): At least one pair of group means are different.\n• F-statistic: Calculated by dividing the variance between groups by the variance within\ngroups. The higher the F value, the more likely the means of the groups differ.\n• p-value: Used to assess the likelihood that the observed result occurred by chance. If the p-\nvalue is less than 0.05, it indicates a statistically significant difference between groups.\n• Usage: ANOVA is commonly used when comparing the means of more than two groups,\nsuch as comparing test scores of students from three different schools.\n88"
+  },
+  {
+    "page": 88,
+    "title": "[Untitled Slide]",
+    "image_count": 1,
+    "text": "89"
+  },
+  {
+    "page": 89,
+    "title": "# Generating sample data import pandas as pd ColumnNames=['FuelType','CarPrice']",
+    "image_count": 1,
+    "text": "# Generating sample data\nimport pandas as pd\nColumnNames=['FuelType','CarPrice']\nDataValues= [[  'Petrol',   2000],\n[  'Petrol',   2100],\n[  'Petrol',   1900],\n[  'Petrol',   2150],\n[  'Petrol',   2100],\n[  'Petrol',   2200],\n[  'Petrol',   1950],\n[  'Diesel',   2500],\n[  'Diesel',   2700],\n[  'Diesel',   2900],\n[  'Diesel',   2850],\n[  'Diesel',   2600],\n[  'Diesel',   2500],\n[  'Diesel',   2700],\n[  'CNG',   1500],\n[  'CNG',   1400],\n[  'CNG',   1600],\n[  'CNG',   1650],\n[  'CNG',   1600],\n[  'CNG',   1500],\n[  'CNG',   1500]]\n#Create the Data Frame\nCarData=pd.DataFrame(data=DataValues,columns=ColumnNames)\nprint(CarData)\n# Generating boxplot for CarPrice Vs FuelType\nCarData.boxplot(column='CarPrice', by='FuelType', figsize=(5,6))\n90"
+  },
+  {
+    "page": 90,
+    "title": "P-Value for Anova is: 4.3558466424602e-12 F_onewayResult(statistic=155.65229110512132, pvalue=4.3558466424602e-12)",
+    "image_count": 1,
+    "text": "# f_oneway() function takes the group data as input and\n# returns F-statistic and P-value\nfrom scipy.stats import f_oneway\n# Running the one-way anova test between CarPrice and\nFuelTypes\n# Assumption(H0) is that FuelType and CarPrices are NOT\ncorrelated\n# Finds out the Prices data for each FuelType as a list\nCategoryGroupLists=CarData.groupby('FuelType')['CarPric\ne'].apply(list)\n# Performing the ANOVA test\nAnovaResults = f_oneway(*CategoryGroupLists)\nprint('P-Value for Anova is: ', AnovaResults[1])\nprint(AnovaResults)\nP-Value for Anova is: 4.3558466424602e-12\nF_onewayResult(statistic=155.65229110512132, pvalue=4.3558466424602e-12)\n91"
+  },
+  {
+    "page": 91,
+    "title": "# Generating sample data import pandas as pd ColumnNames=['FuelType','CarPrice']",
+    "image_count": 1,
+    "text": "# Generating sample data\nimport pandas as pd\nColumnNames=['FuelType','CarPrice']\nDataValues= [[  'Petrol',   2000],\n[  'Petrol',   2300],\n[  'Petrol',   1900],\n[  'Petrol',   2150],\n[  'Petrol',   2200],\n[  'Petrol',   2250],\n[  'Petrol',   1950],\n[  'Diesel',   1900],\n[  'Diesel',   2200],\n[  'Diesel',   1950],\n[  'Diesel',   1950],\n[  'Diesel',   1900],\n[  'Diesel',   2100],\n[  'Diesel',   2000],\n[  'CNG',   2100],\n[  'CNG',   2000],\n[  'CNG',   1900],\n[  'CNG',   2450],\n[  'CNG',   2150],\n[  'CNG',   1800],\n[  'CNG',   2200]]\n#Create the Data Frame\nCarData=pd.DataFrame(data=DataValues,columns=ColumnNames)\nprint(CarData)\n# Generating boxplot for CarPrice Vs FuelType\nCarData.boxplot(column='CarPrice', by='FuelType', figsize=(5,6))\n92"
+  },
+  {
+    "page": 92,
+    "title": "P-Value for Anova is: 0.45748021716275267 F_onewayResult(statistic=0.8170028818443805, pvalue=0.45748021716275267)",
+    "image_count": 1,
+    "text": "# f_oneway() function takes the group data as input and\n# returns F-statistic and P-value\nfrom scipy.stats import f_oneway\n# Running the one-way anova test between CarPrice and\nFuelTypes\n# Assumption(H0) is that FuelType and CarPrices are NOT\ncorrelated\n# Finds out the Prices data for each FuelType as a list\nCategoryGroupLists=CarData.groupby('FuelType')['CarPric\ne'].apply(list)\n# Performing the ANOVA test\nAnovaResults = f_oneway(*CategoryGroupLists)\nprint('P-Value for Anova is: ', AnovaResults[1])\nprint(AnovaResults)\nP-Value for Anova is: 0.45748021716275267\nF_onewayResult(statistic=0.8170028818443805, pvalue=0.45748021716275267)\n93"
+  },
+  {
+    "page": 93,
+    "title": "Chi-square Test",
+    "image_count": 0,
+    "text": "Chi-square Test\n• The Chi-square test is used to assess the relationship between categorical variables by\ncomparing observed frequencies with expected frequencies.\n• Hypotheses:\n• H₀ (Null Hypothesis): There is no relationship between the categorical variables.\n• H₁ (Alternative Hypothesis): There is a relationship between the categorical variables.\n• Chi-square statistic (χ²): Calculated by summing the squared differences between\nobserved and expected frequencies. A higher chi-square value indicates a stronger\nrelationship between variables.\n• p-value: Used to assess the likelihood that the observed result occurred by chance. If the p-\nvalue is less than 0.05, it indicates a statistically significant relationship between the\nvariables.\n• Usage: Chi-square is commonly used to test the association between two categorical\nvariables, such as testing whether smoking is related to heart disease.\n94"
+  },
+  {
+    "page": 94,
+    "title": "[Untitled Slide]",
+    "image_count": 1,
+    "text": "95"
+  },
+  {
+    "page": 95,
+    "title": "[Untitled Slide]",
+    "image_count": 1,
+    "text": "96"
+  },
+  {
+    "page": 96,
+    "title": "DataValues = [ [480, 28, 'M', 610000, 'No'], [480, 42, 'M', 140000, 'No'], [480, 29, 'F', 420000, 'No'],",
+    "image_count": 1,
+    "text": "ColumnNames = ['CIBIL', 'AGE', 'GENDER', 'SALARY', 'APPROVE_LOAN']\nDataValues = [\n[480, 28, 'M', 610000, 'No'],\n[480, 42, 'M', 140000, 'No'],\n[480, 29, 'F', 420000, 'No'],\n[490, 30, 'M', 420000, 'No'],\n[500, 27, 'M', 420000, 'No'],\n[510, 34, 'F', 190000, 'No'],\n[550, 24, 'M', 330000, 'No'],\n[560, 34, 'M', 160000, 'No'],\n[560, 25, 'F', 300000, 'Yes'],\n[570, 34, 'M', 450000, 'No'],\n[590, 30, 'F', 140000, 'Yes'],\n[600, 33, 'M', 600000, 'No'],\n[600, 22, 'M', 400000, 'No'],\n[600, 25, 'F', 490000, 'Yes'],\n[610, 32, 'M', 120000, 'Yes'],\n[630, 29, 'F', 360000, 'Yes'],\n[630, 30, 'M', 480000, 'Yes'],\n[660, 29, 'F', 460000, 'Yes'],\n[700, 32, 'M', 470000, 'No'],\n[740, 28, 'F', 400000, 'Yes']\n]\n#Create the Data Frame\nLoanData=pd.DataFrame(data=DataValues,columns=ColumnNames)\nprint(LoanData)\n#########################################################\n# Cross tabulation between GENDER and APPROVE_LOAN\nCrosstabResult=pd.crosstab(index=LoanData['GENDER'],columns=LoanData['APPROVE_LOA\nN'])\nprint(CrosstabResult)\n# Grouped bar chart between GENDER and APPROVE_LOAN\n97CrosstabResult.plot.bar(figsize=(7,4), rot=0)"
+  },
+  {
+    "page": 97,
+    "title": "P-Value of the ChiSq Test is: 0.03212125119157755 Chi2ContingencyResult(statistic=4.592013888888888, pvalue=0.03212125119157755,",
+    "image_count": 1,
+    "text": "# Cross tabulation between GENDER and APPROVE_LOAN\nCrosstabResult=pd.crosstab(index=LoanData['GENDER'],columns=LoanData['APPROVE_LOAN'])\nprint(CrosstabResult)\n# importing the required function\nfrom scipy.stats import chi2_contingency\n# Performing Chi-sq test\nChiSqResult = chi2_contingency(CrosstabResult)\n# P-Value is the Probability of H0 being True\nprint('The P-Value of the ChiSq Test is:', ChiSqResult[1])\nprint(ChiSqResult)\nP-Value of the ChiSq Test is: 0.03212125119157755\nChi2ContingencyResult(statistic=4.592013888888888, pvalue=0.03212125119157755,\ndof=1, expected_freq=array([[4.8, 3.2], [7.2, 4.8]]))\n98"
+  },
+  {
+    "page": 98,
+    "title": "# Creating a sample data frame import pandas as pd ColumnNames=['CIBIL','AGE','GENDER' ,'SALARY', 'APPROVE_LOAN']",
+    "image_count": 1,
+    "text": "# Creating a sample data frame\nimport pandas as pd\nColumnNames=['CIBIL','AGE','GENDER' ,'SALARY', 'APPROVE_LOAN']\nDataValues=[ [480, 28, 'M', 610000, 'Yes'],\n[480, 42, 'M',140000, 'No'],\n[480, 29, 'F',420000, 'No'],\n[490, 30, 'M',420000, 'No'],\n[500, 27, 'M',420000, 'No'],\n[510, 34, 'F',190000, 'No'],\n[550, 24, 'M',330000, 'Yes'],\n[560, 34, 'M',160000, 'Yes'],\n[560, 25, 'F',300000, 'Yes'],\n[570, 34, 'M',450000, 'Yes'],\n[590, 30, 'F',140000, 'Yes'],\n[600, 33, 'M',600000, 'Yes'],\n[600, 22, 'M',400000, 'Yes'],\n[600, 25, 'F',490000, 'Yes'],\n[610, 32, 'M',120000, 'Yes'],\n[630, 29, 'F',360000, 'Yes'],\n[630, 30, 'M',480000, 'Yes'],\n[660, 29, 'F',460000, 'Yes'],\n[700, 32, 'M',470000, 'Yes'],\n[740, 28, 'M',400000, 'Yes']]\n#Create the Data Frame\nLoanData=pd.DataFrame(data=DataValues,columns=ColumnNames)\nprint(LoanData)\n#########################################################\n# Cross tabulation between GENDER and APPROVE_LOAN\nCrosstabResult=pd.crosstab(index=LoanData['GENDER'],columns=LoanData['APPRO\nVE_LOAN'])\nprint(CrosstabResult)\n99\n# Grouped bar chart between GENDER and APPROVE_LOAN\nCrosstabResult.plot.bar(figsize=(7,4), rot=0)"
+  },
+  {
+    "page": 99,
+    "title": "The P-Value of the ChiSq Test is: 1.0 Chi2ContingencyResult(statistic=0.0, pvalue=1.0, dof=1,",
+    "image_count": 1,
+    "text": "# Cross tabulation between GENDER and APPROVE_LOAN\nCrosstabResult=pd.crosstab(index=LoanData['GENDER'],columns=LoanData['APPROVE_LOAN'])\nprint(CrosstabResult)\n# importing the required function\nfrom scipy.stats import chi2_contingency\n# Performing Chi-sq test\nChiSqResult = chi2_contingency(CrosstabResult)\n# P-Value is the Probability of H0 being True\nprint('The P-Value of the ChiSq Test is:', ChiSqResult[1])\nprint(ChiSqResult)\nThe P-Value of the ChiSq Test is: 1.0\nChi2ContingencyResult(statistic=0.0, pvalue=1.0, dof=1,\nexpected_freq=array([[1.75, 5.25], [3.25, 9.75]]))\n100"
+  },
+  {
+    "page": 100,
+    "title": "Basic Data Visualization",
+    "image_count": 0,
+    "text": "Basic Data Visualization\n101"
+  },
+  {
+    "page": 101,
+    "title": "Visualization for Numerical Data",
+    "image_count": 1,
+    "text": "Visualization for Numerical Data\nData Visualization\nHistogram\n•  A histogram takes as input a numeric variable only.\n•  The variable is cut into several bins\n•  The number of observation per bin is represented by the height of the bar.\n160\nBin of Age    Count                   140\nAge   … … …                                                                                       120\n0-5        36\n𝐱𝐱1 35                                                                     100\n80                                        6-10       19                                                    Count        𝐱𝐱2 25\n60                                        11-15      18\n…  …                                                                      40\n…       …                                                                                       20\n𝐱𝐱𝑛62\n61-65      16                         0\n𝐴𝑔𝑒∈{0,75}                                        66-70      3\nData                  71-75      3                                                     Age (Year)\nHistogram\n102"
+  },
+  {
+    "page": 102,
+    "title": "Visualization for Numerical Data",
+    "image_count": 2,
+    "text": "Visualization for Numerical Data\nData Visualization\nDensity\n•  Visualize the underlying probability distribution of the data by drawing an\nappropriate continuous curve.\n•  This curve needs to be estimated from the data using kernel density estimation.\n160\n140\n120\n100\n80      Count\n60\n40\n20\n0\nAge (Year)\nDensity plot                                                                                                                                   103\nHistogram"
+  },
+  {
+    "page": 103,
+    "title": "Visualization for Numerical Data",
+    "image_count": 3,
+    "text": "Visualization for Numerical Data\nData Visualization\nBoxplot\nBoxplot gives a nice summary of one or several distributions.\nLine that divides the box\ninto 2 parts represents the\nmedian of the data Extreme lines show the highest and\nlowest value excluding outliers\nThe end of the box shows the third\nand first quartiles.\nImage Source: Claus O. Wilke (2019), Fundamentals of     Anatomy of a boxplot                                                                                                                                     104Data Visualization. USA: O’Reilly Media, Inc."
+  },
+  {
+    "page": 104,
+    "title": "Visualization for Numerical Data",
+    "image_count": 1,
+    "text": "Visualization for Numerical Data\nData Visualization\nBoxplot\nMean daily temperatures in Lincoln, NE,\nvisualized as boxplots.\nSource: Claus O. Wilke (2019), Fundamentals of Data\nVisualization. USA: O’Reilly Media, Inc.\n105"
+  },
+  {
+    "page": 105,
+    "title": "Visualization for Numerical Data",
+    "image_count": 1,
+    "text": "Visualization for Numerical Data\nData Visualization\nRidgeline Plot\n•  The distribution of a numerical value for several groups.\n•  Distribution can be represented using histograms or density plots, all aligned to the\nsame horizontal scale and presented with a slight overlap.\nTemperatures in Lincoln, NE, in 2016,\nvisualized as a ridgeline plot. For each\nmonth, we show the distribution of daily\nmean temperatures measured in\nFahrenheit.\nSource: Claus O. Wilke (2019), Fundamentals of Data\nVisualization. USA: O’Reilly Media, Inc.\n106"
+  },
+  {
+    "page": 106,
+    "title": "Visualization for Numerical Data",
+    "image_count": 1,
+    "text": "Visualization for Numerical Data\nData Visualization\nScatterplot\n•  Displays the relationship between 2 numeric variables.\n•  For each data point, the value of its first variable is represented on the X axis, the\nsecond on the Y axis.\nHead length versus body mass for 123 blue jays. The\nbirds’ sex is indicated by color. At the same body mass,\nmale birds tend to have longer heads (and specifically,\nlonger bills) than female birds.\nSource: Claus O. Wilke (2019), Fundamentals of Data Visualization.\nUSA: O’Reilly Media, Inc.                                           107"
+  },
+  {
+    "page": 107,
+    "title": "Visualization for Numerical Data",
+    "image_count": 1,
+    "text": "Visualization for Numerical Data\nData Visualization\nHeatmap\n•  Representation of data where the individual values contained in a matrix are\nrepresented as colors.\n•   It is really useful to display a general view of numerical data, not to extract specific\ndata point.\nInternet adoption over time, for select countries.\nCountries were ordered by the year in which\ntheir internet usage first exceeded 20%.\nSource: Claus O. Wilke (2019), Fundamentals of Data\nVisualization. USA: O’Reilly Media, Inc.\n108"
+  },
+  {
+    "page": 108,
+    "title": "Visualization for Categorical Data",
+    "image_count": 1,
+    "text": "Visualization for Categorical Data\nData Visualization\nBar Plot\n•  Each entity of the categoric variable is represented as a bar.\n•  The size of the bar represents its numeric value.\ncategoric variable\n109"
+  },
+  {
+    "page": 109,
+    "title": "Visualization for Categorical Data",
+    "image_count": 1,
+    "text": "Visualization for Categorical Data\nData Visualization\nDifferent Types of Bar Plots\nClustered Bar Plot\nSub group\nCluster/group\n110"
+  },
+  {
+    "page": 110,
+    "title": "Visualization for Categorical Data",
+    "image_count": 1,
+    "text": "Visualization for Categorical Data\nData Visualization\nDifferent Types of Bar Plots\nStack Bar Plot\nNumeric value of\na sub group                      Summation of numeric values\nof all sub groups\nSub groups\nGroup\n111"
+  },
+  {
+    "page": 111,
+    "title": "Visualization for Categorical Data",
+    "image_count": 1,
+    "text": "Visualization for Categorical Data\nData Visualization\nDifferent Types of Bar Plots\n100% Stack Bar Plot\nProportional to\nthe fraction of the total.   Sub groups\nGroup\n112"
+  },
+  {
+    "page": 112,
+    "title": "Descriptive Statistics",
+    "image_count": 1,
+    "text": "Descriptive Statistics\ni                            ii\nX      y         x      y\n10.00   8.04     10.00   9.14\n8.00   6.95      8.00   8.14                 Anscombe‘s Quartet\n13.00   7.58     13.00   8.74\n9.00   8.81      9.00   8.77\n11.00   8.33     11.00   9.26\n14.00   9.96     14.00   8.10\n6.00   7.24      6.00   6.13\n4.00   4.26      4.00   3.10\nHave the same                    12.00  10.84     12.00   9.13\n7.00   4.82      7.00   7.26• Mean\n5.00   5.68      5.00   4.74\n• standard deviation                              iii                  iv\nx      y         x      y• correlation between\n10.00   7.46      8.00   6.58\nx and y                               8.00   6.77      8.00   5.76\n13.00  12.74      8.00   7.71• linear regression\n9.00   7.11      8.00   8.84\n11.00   7.81      8.00   8.47\n14.00   8.84      8.00   7.04\n6.00   6.08      8.00   5.25\n4.00   5.39     19.00  12.50\n12.00   8.15      8.00   5.56\n7.00   6.42      8.00   7.91\n5.00   5.73      8.00   6.89\n113"
+  },
+  {
+    "page": 113,
+    "title": "DescriptiveDeceptive Statistics",
+    "image_count": 5,
+    "text": "DescriptiveDeceptive Statistics\ni                            ii\nX      y         x      y\n10.00   8.04     10.00   9.14\n8.00   6.95      8.00   8.14                 Anscombe‘s Quartet\n13.00   7.58     13.00   8.74\n9.00   8.81      9.00   8.77\n11.00   8.33     11.00   9.26\n14.00   9.96     14.00   8.10\n6.00   7.24      6.00   6.13\n4.00   4.26      4.00   3.10\nHave the same                    12.00  10.84     12.00   9.13\n7.00   4.82      7.00   7.26• Mean\n5.00   5.68      5.00   4.74\n• standard deviation                              iii                  iv\nx      y         x      y• correlation between\n10.00   7.46      8.00   6.58\nx and y                               8.00   6.77      8.00   5.76\n13.00  12.74      8.00   7.71• linear regression\n9.00   7.11      8.00   8.84\n11.00   7.81      8.00   8.47\n14.00   8.84      8.00   7.04\n6.00   6.08      8.00   5.25\n4.00   5.39     19.00  12.50\n12.00   8.15      8.00   5.56\n7.00   6.42      8.00   7.91\n5.00   5.73      8.00   6.89\n114"
+  }
+]
